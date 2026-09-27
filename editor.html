@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网站编辑器 — Surcen</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F5F9; --paper:#fff; --ink:#332840; --soft:#6E6080;
+  --pink:#E86AA6; --pinkd:#C74E88; --line:#E4DAEC; --ok:#3FA87A; --warn:#D9822B;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Inter,"Zen Maru Gothic","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6}
+h1,h2,h3{font-family:"Zen Maru Gothic",sans-serif;margin:0}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+
+/* layout */
+.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:14px;padding:12px 20px;flex-wrap:wrap}
+.top h1{font-size:18px;font-weight:900}
+.top .grow{flex:1}
+.pill{background:#F0EAF5;border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--soft)}
+.pill.ok{background:#E6F6EF;color:var(--ok)}
+.pill.warn{background:#FDF1E3;color:var(--warn)}
+.quick{display:flex;gap:6px;align-items:center;padding-right:10px;margin-right:4px;border-right:1px solid var(--line)}
+.quick a{text-decoration:none}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;height:calc(100vh - 57px)}
+.pane{overflow-y:auto;padding:20px}
+.pane.right{border-left:1px solid var(--line);background:#EFEAF3;padding:0;display:flex;flex-direction:column}
+iframe{flex:1;border:0;width:100%;background:#fff}
+.previewbar{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
+.previewbar span{font-size:12.5px;color:var(--soft)}
+
+/* tabs */
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--soft)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* blocks */
+.block{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.block h3{font-size:15px;margin-bottom:4px}
+.block .hint{font-size:12.5px;color:var(--soft);margin-bottom:12px}
+label{display:block;font-size:12.5px;color:var(--soft);margin:10px 0 4px}
+input[type=text],input[type=url],textarea,select{width:100%;padding:9px 11px;border:1px solid var(--line);
+  border-radius:9px;background:#FCFAFD}
+textarea{resize:vertical;min-height:70px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--pink);outline-offset:1px;border-color:transparent}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{min-width:0}
+
+.btn{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600}
+.btn:hover{border-color:var(--pink);color:var(--pinkd)}
+.btn.primary{background:var(--pink);color:#fff;border-color:var(--pink)}
+.btn.primary:hover{background:var(--pinkd);color:#fff}
+.btn.small{padding:5px 11px;font-size:12.5px;font-weight:500}
+.btn.danger:hover{border-color:#D9534F;color:#D9534F}
+
+/* gallery editor */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#FCFAFD;position:relative}
+.card.dragging{opacity:.35}
+.card.over{outline:2px dashed var(--pink);outline-offset:2px}
+.card .thumb{aspect-ratio:4/3;background:#F0EAF5;display:grid;place-items:center;overflow:hidden;cursor:grab}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .meta{padding:7px 8px;display:flex;flex-direction:column;gap:5px}
+.card .fname{font-size:11px;color:var(--soft);word-break:break-all;line-height:1.35}
+.card select{padding:4px 6px;font-size:12px;border-radius:7px}
+.card .num{position:absolute;top:6px;left:6px;background:rgba(51,40,64,.82);color:#fff;
+  font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px}
+.card .del{position:absolute;top:5px;right:5px;border:0;background:rgba(255,255,255,.92);border-radius:50%;
+  width:24px;height:24px;line-height:1;font-size:15px;color:#B04A4A;display:grid;place-items:center}
+.newbadge{position:absolute;bottom:56px;left:6px;background:var(--warn);color:#fff;font-size:10.5px;
+  border-radius:999px;padding:1px 7px}
+
+.listrow{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px}
+.listrow textarea{min-height:44px}
+.pricegrid{display:grid;grid-template-columns:1.1fr repeat(3,1fr);gap:7px;align-items:start;margin-bottom:10px}
+.pricegrid input{padding:7px 9px;font-size:13px}
+.pricegrid .hdr{font-size:12px;color:var(--soft);font-weight:600;padding-bottom:2px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.sw{display:flex;align-items:center;gap:8px}
+.sw input[type=color]{width:34px;height:30px;padding:0;border:1px solid var(--line);border-radius:7px;background:none}
+.sw span{font-size:12px;color:var(--soft)}
+
+.steps-help{background:#FFF8FB;border:1px solid #F3D9E6;border-radius:12px;padding:14px 16px;font-size:13px}
+.steps-help ol{margin:8px 0 0;padding-left:20px}
+.steps-help li{margin:6px 0}
+.linkbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.filelist{font-size:12px;color:var(--warn);margin-top:8px;word-break:break-all}
+
+@media (max-width:1000px){
+  .cols{grid-template-columns:1fr;height:auto}
+  .pane.right{border-left:0;border-top:1px solid var(--line);height:70vh}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>网站编辑器</h1>
+  <span class="pill" id="state">正在载入…</span>
+  <span class="grow"></span>
+  <span class="quick">
+    <a class="btn small" id="lnkSite" target="_blank" rel="noopener">看网站</a>
+    <a class="btn small" id="lnkUpload" target="_blank" rel="noopener">上传页</a>
+    <a class="btn small" id="lnkRepo" target="_blank" rel="noopener">仓库</a>
+  </span>
+  <button class="btn small" id="reload">重新载入线上内容</button>
+  <button class="btn small" id="openjson">打开本地 content.json</button>
+  <input type="file" id="jsonfile" accept=".json" hidden>
+  <button class="btn primary" id="export">导出 content.json</button>
+</div>
+
+<div class="cols">
+  <div class="pane left">
+    <div class="tabs" id="tabs">
+      <button data-tab="work" aria-selected="true">作品图</button>
+      <button data-tab="price" aria-selected="false">价格工期</button>
+      <button data-tab="text" aria-selected="false">文字</button>
+      <button data-tab="look" aria-selected="false">外观</button>
+      <button data-tab="publish" aria-selected="false">发布</button>
+    </div>
+    <div id="panel"></div>
+  </div>
+
+  <div class="pane right">
+    <div class="previewbar">
+      <button class="btn small" id="refresh">刷新预览</button>
+      <span id="prevnote">预览里的图片从线上网站读取，新加的图会先用你本地的文件显示</span>
+    </div>
+    <iframe id="preview" title="预览"></iframe>
+  </div>
+</div>
+
+<script>
+const REPO  = "surcenvtuber/surcenvtuber.github.io";
+const SITE  = "https://surcenvtuber.github.io/";
+const UPLOAD_URL = "https://github.com/" + REPO + "/upload/main";
+const IMAGES_URL = "https://github.com/" + REPO + "/tree/main/images";
+
+const FONTS = ["Zen Maru Gothic","Kosugi Maru","M PLUS Rounded 1c","Zen Kaku Gothic New",
+               "Noto Sans JP","Quicksand","Nunito","Poppins","Inter","Shippori Mincho","Playfair Display"];
+
+let data = null;          // 内容
+let shell = null;         // index.html 原文，用来做预览
+let localImages = {};     // 新加的图片： 文件名 -> objectURL
+let tab = "work";
+
+const $ = s => document.querySelector(s);
+const state = (txt, cls) => { const e = $("#state"); e.textContent = txt; e.className = "pill " + (cls||""); };
+const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+/* ---------- 载入 ---------- */
+async function boot(){
+  try{
+    const [c, s] = await Promise.all([
+      fetch(SITE + "content.json?t=" + Date.now()).then(r => r.json()),
+      fetch(SITE + "index.html?t=" + Date.now()).then(r => r.text())
+    ]);
+    data = c; shell = s;
+    state("已载入线上内容", "ok");
+  }catch(e){
+    state("读不到线上内容，请用「打开本地 content.json」", "warn");
+  }
+  draw();
+}
+
+/* ---------- 预览 ---------- */
+function previewHtml(){
+  if (!shell) return "<p style='font-family:sans-serif;padding:40px'>预览需要线上的 index.html，当前读不到。</p>";
+  const copy = JSON.parse(JSON.stringify(data));
+  // 新加的本地图片用 objectURL，其它保持相对路径（靠 base 指到线上）
+  (copy.work.items||[]).forEach(i => { if (localImages[i.file]) i.file = localImages[i.file]; });
+  if (localImages[(copy.hero.image||"").replace("images/","")])
+    copy.hero.image = localImages[copy.hero.image.replace("images/","")];
+
+  let html = shell.replace(/<head>/i, '<head><base href="' + SITE + '">');
+  html = html.replace(/fetch\("content\.json"[\s\S]*?<\/script>/,
+                      "render(" + JSON.stringify(copy).replace(/<\//g, "<\\/") + ");\n</script>");
+  // 画廊里 blob: 开头的路径不要再被加上 images/ 前缀
+  html = html.replace('b.innerHTML = `<img src="${imgBase}${esc(i.file)}"',
+                      'b.innerHTML = `<img src="${/^(blob|data|https?):/.test(i.file)?i.file:imgBase+esc(i.file)}"');
+  return html;
+}
+function refresh(){ $("#preview").srcdoc = previewHtml(); }
+
+/* ---------- 通用小工具 ---------- */
+function bind(el, obj, key){ el.value = obj[key] ?? ""; el.oninput = () => { obj[key] = el.value; }; }
+function field(label, obj, key, type){
+  const wrap = document.createElement("div");
+  const l = document.createElement("label"); l.textContent = label;
+  const i = document.createElement(type === "area" ? "textarea" : "input");
+  if (type !== "area") i.type = "text";
+  bind(i, obj, key);
+  wrap.append(l, i);
+  return wrap;
+}
+function lineList(arr, placeholder){
+  const box = document.createElement("div");
+  const redraw = () => {
+    box.innerHTML = "";
+    arr.forEach((val, idx) => {
+      const row = document.createElement("div"); row.className = "listrow";
+      const ta = document.createElement("textarea");
+      ta.value = val; ta.placeholder = placeholder || "";
+      ta.oninput = () => { arr[idx] = ta.value; };
+      const del = document.createElement("button");
+      del.className = "btn small danger"; del.textContent = "删";
+      del.onclick = () => { arr.splice(idx,1); redraw(); };
+      row.append(ta, del); box.append(row);
+    });
+    const add = document.createElement("button");
+    add.className = "btn small"; add.textContent = "+ 加一条";
+    add.onclick = () => { arr.push(""); redraw(); };
+    box.append(add);
+  };
+  redraw();
+  return box;
+}
+
+/* ---------- 作品图 ---------- */
+let dragFrom = null;
+function panelWork(){
+  const w = data.work;
+  const el = document.createElement("div");
+
+  const b1 = document.createElement("div"); b1.className = "block";
+  b1.innerHTML = `<h3>作品图</h3>
+    <div class="hint">拖动图片可以换顺序，前四张最重要。下拉框改分类，右上角 × 删除。</div>`;
+  const tools = document.createElement("div"); tools.className = "row";
+  const addBtn = document.createElement("button");
+  addBtn.className = "btn"; addBtn.textContent = "+ 添加图片";
+  const fi = document.createElement("input"); fi.type = "file"; fi.accept = "image/*"; fi.multiple = true; fi.hidden = true;
+  addBtn.onclick = () => fi.click();
+  fi.onchange = () => {
+    [...fi.files].forEach(f => {
+      localImages[f.name] = URL.createObjectURL(f);
+      w.items.push({file: f.name, cat: (w.categories[0]||{}).id || "hair", alt: ""});
+    });
+    fi.value = ""; draw(); refresh();
+  };
+  const count = document.createElement("span"); count.className = "pill";
+  count.textContent = w.items.length + " 张";
+  tools.append(addBtn, fi, count);
+  b1.append(tools);
+
+  const gal = document.createElement("div"); gal.className = "gal"; gal.style.marginTop = "14px";
+  w.items.forEach((item, idx) => {
+    const c = document.createElement("div");
+    c.className = "card"; c.draggable = true;
+    const src = localImages[item.file] || (SITE + "images/" + item.file);
+    c.innerHTML = `<span class="num">${idx+1}</span>
+      <button class="del" title="删除">×</button>
+      ${localImages[item.file] ? '<span class="newbadge">待上传</span>' : ''}
+      <div class="thumb"><img src="${esc(src)}" alt="" loading="lazy"></div>
+      <div class="meta"><div class="fname">${esc(item.file)}</div></div>`;
+    const sel = document.createElement("select");
+    w.categories.forEach(cat => {
+      const o = document.createElement("option");
+      o.value = cat.id; o.textContent = cat.label; if (cat.id === item.cat) o.selected = true;
+      sel.append(o);
+    });
+    sel.onchange = () => { item.cat = sel.value; refresh(); };
+    c.querySelector(".meta").append(sel);
+    c.querySelector(".del").onclick = () => {
+      w.items.splice(idx,1); draw(); refresh();
+    };
+    c.ondragstart = () => { dragFrom = idx; c.classList.add("dragging"); };
+    c.ondragend   = () => { c.classList.remove("dragging"); };
+    c.ondragover  = e => { e.preventDefault(); c.classList.add("over"); };
+    c.ondragleave = () => c.classList.remove("over");
+    c.ondrop = e => {
+      e.preventDefault(); c.classList.remove("over");
+      if (dragFrom === null || dragFrom === idx) return;
+      const [moved] = w.items.splice(dragFrom,1);
+      w.items.splice(idx,0,moved);
+      dragFrom = null; draw(); refresh();
+    };
+    gal.append(c);
+  });
+  b1.append(gal);
+
+  const pend = Object.keys(localImages);
+  if (pend.length){
+    const p = document.createElement("div"); p.className = "filelist";
+    p.textContent = "这些图片还没传到网站，导出后记得连图片一起上传： " + pend.join("、");
+    b1.append(p);
+  }
+  el.append(b1);
+
+  const b2 = document.createElement("div"); b2.className = "block";
+  b2.innerHTML = `<h3>这一段的标题和说明</h3>`;
+  b2.append(field("标题", w, "heading"), field("说明", w, "intro", "area"),
+            field("「全部」按钮的字", w, "allLabel"));
+  el.append(b2);
+  return el;
+}
+
+/* ---------- 价格 ---------- */
+function panelPrice(){
+  const p = data.pricing;
+  const el = document.createElement("div");
+
+  const b = document.createElement("div"); b.className = "block";
+  b.innerHTML = `<h3>价格与工期</h3><div class="hint">每格上面填价钱，下面填工期。</div>`;
+  const grid = document.createElement("div"); grid.className = "pricegrid";
+  grid.innerHTML = `<div class="hdr">项目</div>` + p.columns.map(c => `<div class="hdr">${esc(c)}</div>`).join("");
+  b.append(grid);
+
+  const rowsBox = document.createElement("div");
+  const drawRows = () => {
+    rowsBox.innerHTML = "";
+    p.rows.forEach((r, ri) => {
+      const g = document.createElement("div"); g.className = "pricegrid";
+      const name = document.createElement("input"); name.type = "text"; bind(name, r, "label");
+      g.append(name);
+      r.cells.forEach(cell => {
+        const box = document.createElement("div");
+        const pr = document.createElement("input"); pr.type = "text"; pr.placeholder = "价钱"; bind(pr, cell, "price");
+        const tm = document.createElement("input"); tm.type = "text"; tm.placeholder = "工期"; tm.style.marginTop = "5px"; bind(tm, cell, "time");
+        box.append(pr, tm); g.append(box);
+      });
+      const del = document.createElement("button");
+      del.className = "btn small danger"; del.textContent = "删掉这一行";
+      del.style.marginBottom = "12px";
+      del.onclick = () => { p.rows.splice(ri,1); drawRows(); };
+      rowsBox.append(g, del);
+    });
+    const add = document.createElement("button");
+    add.className = "btn small"; add.textContent = "+ 加一行";
+    add.onclick = () => {
+      p.rows.push({label:"新项目", cells: p.columns.map(()=>({price:"", time:""}))});
+      drawRows();
+    };
+    rowsBox.append(add);
+  };
+  drawRows();
+  b.append(rowsBox);
+  el.append(b);
+
+  const b2 = document.createElement("div"); b2.className = "block";
+  b2.innerHTML = `<h3>说明文字</h3>`;
+  b2.append(field("段落标题", p, "heading"), field("开头说明", p, "intro", "area"),
+            field("表格上方小字", p, "caption"), field("表格下方小字", p, "note", "area"));
+  el.append(b2);
+
+  p.panels.forEach(pn => {
+    const bx = document.createElement("div"); bx.className = "block";
+    bx.innerHTML = `<h3>${esc(pn.title)}</h3><div class="hint">想加粗就用 &lt;b&gt;文字&lt;/b&gt;</div>`;
+    bx.append(field("小标题", pn, "title"), lineList(pn.items));
+    el.append(bx);
+  });
+  return el;
+}
+
+/* ---------- 文字 ---------- */
+function panelText(){
+  const el = document.createElement("div");
+
+  const s = document.createElement("div"); s.className = "block";
+  s.innerHTML = `<h3>网站基本信息</h3>`;
+  s.append(field("左上角名字", data.site, "brand"),
+           field("浏览器标签页标题", data.site, "title"),
+           field("搜索引擎看到的简介", data.site, "description", "area"));
+  el.append(s);
+
+  const h = document.createElement("div"); h.className = "block";
+  h.innerHTML = `<h3>首页</h3>`;
+  h.append(field("状态小条的字", data.hero, "statusText"),
+           field("状态小条的链接", data.hero, "statusUrl"),
+           field("大标题 第一行", data.hero, "titleLine1"),
+           field("大标题 第二行", data.hero, "titleLine2"),
+           field("自我介绍", data.hero, "tagline", "area"),
+           field("首页图片（images/ 开头）", data.hero, "image"));
+  el.append(h);
+
+  const t = document.createElement("div"); t.className = "block";
+  t.innerHTML = `<h3>条款</h3><div class="hint">每一条一行。整组可以删掉，也可以加新的一组。</div>`;
+  t.append(field("段落标题", data.terms, "heading"),
+           field("开头说明", data.terms, "intro", "area"),
+           field("顶部提醒框", data.terms, "banner", "area"));
+  const secBox = document.createElement("div");
+  const drawSecs = () => {
+    secBox.innerHTML = "";
+    data.terms.sections.forEach((sec, i) => {
+      const bx = document.createElement("div");
+      bx.style.cssText = "border:1px solid var(--line);border-radius:11px;padding:12px;margin:10px 0;background:#FCFAFD";
+      const row = document.createElement("div"); row.className = "row";
+      const ti = document.createElement("input"); ti.type = "text"; bind(ti, sec, "title");
+      const del = document.createElement("button"); del.className = "btn small danger"; del.textContent = "删掉这组";
+      del.onclick = () => { data.terms.sections.splice(i,1); drawSecs(); };
+      row.append(ti, del);
+      bx.append(row, lineList(sec.items));
+      secBox.append(bx);
+    });
+    const add = document.createElement("button");
+    add.className = "btn small"; add.textContent = "+ 加一组条款";
+    add.onclick = () => { data.terms.sections.push({title:"新的一组", open:false, items:[""]}); drawSecs(); };
+    secBox.append(add);
+  };
+  drawSecs();
+  t.append(secBox);
+  el.append(t);
+
+  const a = document.createElement("div"); a.className = "block";
+  a.innerHTML = `<h3>接单流程</h3>`;
+  a.append(field("段落标题", data.apply, "heading"), field("开头说明", data.apply, "intro", "area"),
+           field("「我需要你提供」的标题", data.apply, "needTitle"));
+  a.append(lineList(data.apply.needItems));
+  const stepBox = document.createElement("div");
+  const drawSteps = () => {
+    stepBox.innerHTML = "<label>步骤（顺序就是页面上的 1、2、3…）</label>";
+    data.apply.steps.forEach((st, i) => {
+      const bx = document.createElement("div");
+      bx.style.cssText = "border:1px solid var(--line);border-radius:11px;padding:12px;margin:8px 0;background:#FCFAFD";
+      const row = document.createElement("div"); row.className = "row";
+      const ti = document.createElement("input"); ti.type = "text"; bind(ti, st, "title");
+      const up = document.createElement("button"); up.className = "btn small"; up.textContent = "↑";
+      up.onclick = () => { if(i>0){ const m=data.apply.steps.splice(i,1)[0]; data.apply.steps.splice(i-1,0,m); drawSteps(); } };
+      const del = document.createElement("button"); del.className = "btn small danger"; del.textContent = "删";
+      del.onclick = () => { data.apply.steps.splice(i,1); drawSteps(); };
+      row.append(ti, up, del);
+      const ta = document.createElement("textarea"); bind(ta, st, "body"); ta.style.marginTop = "7px";
+      bx.append(row, ta); stepBox.append(bx);
+    });
+    const add = document.createElement("button");
+    add.className = "btn small"; add.textContent = "+ 加一步";
+    add.onclick = () => { data.apply.steps.push({title:"新步骤", body:""}); drawSteps(); };
+    stepBox.append(add);
+  };
+  drawSteps();
+  a.append(stepBox);
+  el.append(a);
+
+  const f = document.createElement("div"); f.className = "block";
+  f.innerHTML = `<h3>底部链接</h3>`;
+  const linkBox = document.createElement("div");
+  const drawLinks = () => {
+    linkBox.innerHTML = "";
+    data.footer.links.forEach((lk, i) => {
+      const row = document.createElement("div"); row.className = "listrow";
+      const n = document.createElement("input"); n.type = "text"; n.style.flex = "0 0 100px"; bind(n, lk, "label");
+      const u = document.createElement("input"); u.type = "text"; bind(u, lk, "href");
+      const d = document.createElement("button"); d.className = "btn small danger"; d.textContent = "删";
+      d.onclick = () => { data.footer.links.splice(i,1); drawLinks(); };
+      row.append(n, u, d); linkBox.append(row);
+    });
+    const add = document.createElement("button");
+    add.className = "btn small"; add.textContent = "+ 加一个";
+    add.onclick = () => { data.footer.links.push({label:"", href:""}); drawLinks(); };
+    linkBox.append(add);
+  };
+  drawLinks();
+  f.append(linkBox, field("版权那行字", data.footer, "copyright"));
+  el.append(f);
+
+  return el;
+}
+
+/* ---------- 外观 ---------- */
+function panelLook(){
+  const t = data.theme;
+  const el = document.createElement("div");
+
+  const b = document.createElement("div"); b.className = "block";
+  b.innerHTML = `<h3>颜色</h3><div class="hint">改完点右上角「刷新预览」看效果。</div>`;
+  const sw = document.createElement("div"); sw.className = "swatches";
+  const names = {bg:"页面底色",paper:"卡片白",veil:"浅色块",ink:"文字",inkSoft:"次要文字",
+                 pink:"主色",pinkDeep:"主色深",cyan:"点缀色",line:"分隔线"};
+  for (const k in names){
+    const d = document.createElement("div"); d.className = "sw";
+    const i = document.createElement("input"); i.type = "color"; i.value = t[k] || "#000000";
+    i.oninput = () => { t[k] = i.value; };
+    const s = document.createElement("span"); s.textContent = names[k];
+    d.append(i, s); sw.append(d);
+  }
+  b.append(sw);
+  el.append(b);
+
+  const b2 = document.createElement("div"); b2.className = "block";
+  b2.innerHTML = `<h3>字体</h3><div class="hint">都是免费可商用的 Google 字体。</div>`;
+  [["displayFont","标题字体"],["bodyFont","正文字体"]].forEach(([key,label]) => {
+    const l = document.createElement("label"); l.textContent = label;
+    const s = document.createElement("select");
+    FONTS.forEach(f => { const o = document.createElement("option"); o.value = f; o.textContent = f; if (t[key]===f) o.selected = true; s.append(o); });
+    s.onchange = () => { t[key] = s.value; };
+    b2.append(l, s);
+  });
+  const rl = document.createElement("label"); rl.textContent = "圆角大小（现在 " + (t.radius||22) + "px）";
+  const r = document.createElement("input"); r.type = "range"; r.min = 0; r.max = 32; r.value = t.radius || 22; r.style.width = "100%";
+  r.oninput = () => { t.radius = +r.value; rl.textContent = "圆角大小（现在 " + r.value + "px）"; };
+  b2.append(rl, r);
+  el.append(b2);
+  return el;
+}
+
+/* ---------- 发布 ---------- */
+function panelPublish(){
+  const el = document.createElement("div");
+  const pend = Object.keys(localImages);
+  const b = document.createElement("div"); b.className = "block";
+  b.innerHTML = `<h3>怎么把改动发到网站上</h3>
+    <div class="steps-help">
+      <b>三步，不用碰代码：</b>
+      <ol>
+        <li>点右上角<b>「导出 content.json」</b>，文件会下载到你电脑。</li>
+        <li>点下面的<b>「打开 GitHub 上传页」</b>，把刚下载的 content.json 拖进去${pend.length ? "，<b>连同新加的图片一起拖</b>" : ""}。</li>
+        <li>页面往下拉，点绿色的 <b>Commit changes</b>。等一分钟，网站就更新了。</li>
+      </ol>
+      ${pend.length ? '<div class="filelist">这次要一起上传的新图片： ' + esc(pend.join("、")) + '</div>' : ""}
+    </div>
+    <div class="linkbtns">
+      <a class="btn primary" href="${UPLOAD_URL}" target="_blank" rel="noopener">打开 GitHub 上传页</a>
+      <a class="btn" href="${SITE}" target="_blank" rel="noopener">看网站</a>
+      <a class="btn" href="${IMAGES_URL}" target="_blank" rel="noopener">看已有的图片</a>
+    </div>`;
+  el.append(b);
+
+  const b2 = document.createElement("div"); b2.className = "block";
+  b2.innerHTML = `<h3>几件要知道的事</h3>
+    <div class="hint" style="margin:0">
+      • 图片文件名不要用中文和空格，容易出问题。<br>
+      • 同名文件拖上去会直接覆盖旧的。<br>
+      • 改错了不要紧，GitHub 保留每一次的旧版本，随时能找回来。<br>
+      • 这个编辑器每次打开都会从线上重新读内容，所以关掉不会丢东西——但<b>没导出就关掉，这次的改动会丢</b>。
+    </div>`;
+  el.append(b2);
+  return el;
+}
+
+/* ---------- 切换 ---------- */
+function draw(){
+  const panel = $("#panel");
+  panel.innerHTML = "";
+  if (!data){
+    panel.innerHTML = `<div class="block"><h3>还没有内容</h3>
+      <div class="hint">点右上角「打开本地 content.json」选择文件，或者检查网络后点「重新载入线上内容」。</div></div>`;
+    return;
+  }
+  const map = {work:panelWork, price:panelPrice, text:panelText, look:panelLook, publish:panelPublish};
+  panel.append(map[tab]());
+}
+
+$("#lnkSite").href   = SITE;
+$("#lnkUpload").href = UPLOAD_URL;
+$("#lnkRepo").href   = "https://github.com/" + REPO;
+
+$("#tabs").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  tab = b.dataset.tab;
+  [...$("#tabs").children].forEach(x => x.setAttribute("aria-selected", x === b));
+  draw();
+};
+$("#refresh").onclick = refresh;
+$("#reload").onclick = boot;
+$("#openjson").onclick = () => $("#jsonfile").click();
+$("#jsonfile").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try { data = JSON.parse(rd.result); state("已载入本地文件", "ok"); draw(); refresh(); }
+    catch(err){ state("这个文件不是有效的 content.json", "warn"); }
+  };
+  rd.readAsText(f);
+};
+$("#export").onclick = () => {
+  if (!data) return;
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "content.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  state("已导出，接下来去「发布」那一页", "ok");
+};
+
+boot().then(refresh);
+</script>
+</body>
+</html>

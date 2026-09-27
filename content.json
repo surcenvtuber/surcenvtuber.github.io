@@ -1,0 +1,278 @@
+{
+  "site": {
+    "brand": "Surcen",
+    "title": "Surcen — 3D VRoid model artist",
+    "description": "Surcen makes VRoid models, outfits and hair presets for VTubers. Commission prices, turnaround times and terms."
+  },
+
+  "theme": {
+    "bg": "#FBF7FA",
+    "paper": "#FFFFFF",
+    "veil": "#F3ECF6",
+    "ink": "#3A2B45",
+    "inkSoft": "#6B5A78",
+    "pink": "#E86AA6",
+    "pinkDeep": "#C74E88",
+    "cyan": "#6EC9D8",
+    "line": "#E9DDEF",
+    "displayFont": "Zen Maru Gothic",
+    "bodyFont": "Inter",
+    "radius": 22
+  },
+
+  "nav": [
+    { "label": "Work", "href": "#work" },
+    { "label": "Pricing", "href": "#pricing" },
+    { "label": "Terms", "href": "#terms" },
+    { "label": "Start a commission", "href": "#apply", "cta": true }
+  ],
+
+  "hero": {
+    "statusText": "See the current queue",
+    "statusUrl": "https://trello.com/b/0qJ7U0bc/surcenvtuber-commissions",
+    "titleLine1": "3D VRoid",
+    "titleLine2": "model artist",
+    "tagline": "I make VRoid models, outfits and hair presets for VTubers — built to work in VSeeFace, VRChat and MMD, and handed over ready to use.",
+    "image": "images/surcen2_orig.gif",
+    "imageAlt": "Pixel art of Surcen's studio: a desk with two monitors, a VTuber model on screen, and a cat.",
+    "pixelated": true,
+    "buttons": [
+      { "label": "Start a commission", "href": "#apply", "primary": true },
+      { "label": "See the work", "href": "#work", "primary": false }
+    ]
+  },
+
+  "work": {
+    "heading": "Work",
+    "intro": "Past commissions and hair presets. Click any image to see it full size.",
+    "categories": [
+      { "id": "full", "label": "Full models" },
+      { "id": "outfit", "label": "Outfits" },
+      { "id": "hair", "label": "Hair presets" }
+    ],
+    "allLabel": "Everything",
+    "items": [
+      { "file": "commission-whitetiger2_orig.png", "cat": "full", "alt": "White tiger themed full model commission" },
+      { "file": "commission-moon_orig.png", "cat": "full", "alt": "Moon themed full model commission" },
+      { "file": "commission-han2_orig.png", "cat": "full", "alt": "Full model commission" },
+      { "file": "youtubevideo-ground2_orig.png", "cat": "full", "alt": "Full model commission" },
+      { "file": "website-outfit11.png", "cat": "outfit", "alt": "Outfit commission" },
+      { "file": "website-outfit12.png", "cat": "outfit", "alt": "Outfit commission" },
+      { "file": "website-outfit13.png", "cat": "outfit", "alt": "Outfit commission" },
+      { "file": "website-outfit14.png", "cat": "outfit", "alt": "Outfit commission" },
+      { "file": "website-hairshow.png", "cat": "hair", "alt": "Hair preset" },
+      { "file": "website-hairshow2.png", "cat": "hair", "alt": "Hair preset" },
+      { "file": "website-hairshow3.png", "cat": "hair", "alt": "Hair preset" },
+      { "file": "website-hairshow4.png", "cat": "hair", "alt": "Hair preset" },
+      { "file": "website-hairshow5.png", "cat": "hair", "alt": "Hair preset" },
+      { "file": "website-hairshow6.png", "cat": "hair", "alt": "Hair preset" },
+      { "file": "website-hairshow10_orig.png", "cat": "hair", "alt": "Hair preset" },
+      { "file": "website-hairshow7_orig.png", "cat": "hair", "alt": "Hair preset" },
+      { "file": "website-hairshow8_orig.png", "cat": "hair", "alt": "Hair preset" },
+      { "file": "handsomecoveres.png", "cat": "hair", "alt": "Handsome hair preset" },
+      { "file": "sistercover2coveres2.png", "cat": "hair", "alt": "Sister hair preset" },
+      { "file": "berrycoveres.png", "cat": "hair", "alt": "Berry hair preset" },
+      { "file": "vikingcoveres2.png", "cat": "hair", "alt": "Viking hair preset" },
+      { "file": "wonderlandes2.png", "cat": "hair", "alt": "Wonderland hair preset" },
+      { "file": "sideponytailes6.png", "cat": "hair", "alt": "Side ponytail hair preset" },
+      { "file": "spikycoveres.png", "cat": "hair", "alt": "Spiky hair preset" },
+      { "file": "luxecover5.png", "cat": "hair", "alt": "Luxe hair preset" },
+      { "file": "djcoveres.png", "cat": "hair", "alt": "DJ hair preset" },
+      { "file": "sheepcoveres.png", "cat": "hair", "alt": "Sheep hair preset" },
+      { "file": "devilcoveres2.png", "cat": "hair", "alt": "Devil hair preset" },
+      { "file": "rivercover2.png", "cat": "hair", "alt": "River hair preset" }
+    ]
+  },
+
+  "pricing": {
+    "heading": "Pricing and turnaround",
+    "intro": "Every commission is quoted individually — the figures below are the starting point, and the wait depends on how full the queue is.",
+    "caption": "Prices in USD. Times start counting once payment clears.",
+    "columnHeader": "Commission",
+    "columns": ["Basic", "Standard", "Complex"],
+    "rows": [
+      {
+        "label": "Hair preset",
+        "cells": [
+          { "price": "400+", "time": "about 1 week" },
+          { "price": "700+", "time": "about 2 weeks" },
+          { "price": "1000+", "time": "about 3 weeks" }
+        ]
+      },
+      {
+        "label": "Outfit",
+        "cells": [
+          { "price": "400+", "time": "about 2 weeks" },
+          { "price": "700+", "time": "about 3 weeks" },
+          { "price": "1000+", "time": "about 4 weeks" }
+        ]
+      },
+      {
+        "label": "Full model",
+        "cells": [
+          { "price": "800+", "time": "2–3 weeks" },
+          { "price": "1400+", "time": "3–4 weeks" },
+          { "price": "2000+", "time": "4–6 weeks" }
+        ]
+      }
+    ],
+    "note": "Times vary with the complexity of the model and how many commissions are ahead of yours. You can follow the queue and your model's progress on the <a href=\"https://trello.com/b/0qJ7U0bc/surcenvtuber-commissions\" target=\"_blank\" rel=\"noopener\">Trello board</a>.",
+    "panels": [
+      {
+        "title": "Add-ons",
+        "items": [
+          "<b>200 USD</b> — VRoid model with skin and hair textures only",
+          "<b>40 USD</b> — Perfect Sync blendshapes, for iFacialMocap and MeowFace",
+          "<b>10 USD</b> — toggles on accessories",
+          "<b>Free for full model clients</b> — special effects such as glow, metallics and transparency"
+        ]
+      },
+      {
+        "title": "Other charges",
+        "items": [
+          "<b>+30 USD</b> and a revision fee for changes after the model has been imported",
+          "<b>+50%</b> for a private commission, which I won't post anywhere",
+          "<b>+50%</b> of the total for priority delivery within one week",
+          "No refunds at any point."
+        ]
+      }
+    ]
+  },
+
+  "terms": {
+    "heading": "Terms of service",
+    "intro": "Please read these before you send a request — I'll ask you to confirm you agree with them.",
+    "banner": "VRoid models come with real limitations. The main design may need changes to fit what VRoid can actually do, and there will be some hair, clothing and body clipping. I do my best to prevent it, but a little of it is unavoidable.",
+    "sections": [
+      {
+        "title": "General",
+        "open": true,
+        "items": [
+          "Rude behaviour will get the commission cancelled.",
+          "Always credit my work with my Twitter name, @SurcenVtuber.",
+          "Don't rename the files. Damage done to them afterwards isn't my responsibility."
+        ]
+      },
+      {
+        "title": "Payments",
+        "open": false,
+        "items": [
+          "Commissions are paid in full upfront.",
+          "No refunds or returns after purchase."
+        ]
+      },
+      {
+        "title": "Process",
+        "open": false,
+        "items": [
+          "I don't take work without a clear reference sheet.",
+          "If you want a model based on fan art, list every colour you want me to use as a proper reference.",
+          "Minor edits are free. Major edits are charged depending on complexity."
+        ]
+      },
+      {
+        "title": "Deadlines and delivery",
+        "open": false,
+        "items": [
+          "I give you a due date at the start, and both of us keep to it.",
+          "Revisions without a reference sheet, additions requested at a late stage, and revisions after VRoid import all carry a fee."
+        ]
+      },
+      {
+        "title": "How you can use the model",
+        "open": false,
+        "items": [
+          "Personal use only. Commercial use is +50%.",
+          "Don't resell it without permission.",
+          "Don't use my model to build other models for sale.",
+          "Redistributing my artwork is prohibited.",
+          "Don't claim my work as your own."
+        ]
+      },
+      {
+        "title": "My rights as the creator",
+        "open": false,
+        "items": [
+          "I may use the model to promote myself, in my portfolio or anywhere else.",
+          "I may stream the process on Twitch, unless it's a private commission."
+        ]
+      },
+      {
+        "title": "Your rights as the client",
+        "open": false,
+        "items": [
+          "You get my best customer service.",
+          "You can use the model for VTubing, MMD or VRChat.",
+          "You can change the outfit and hair preset.",
+          "You can modify the model by adding props, expressions, clothes and accessories."
+        ]
+      },
+      {
+        "title": "Copyright",
+        "open": false,
+        "items": [
+          "Don't take credit for creating the model or its textures.",
+          "Don't share, sell or reuse my textures anywhere. They were made for you alone.",
+          "Don't alter the base model without my consent, or rebuild it to sell.",
+          "Credit is still required even if the model or textures have been altered.",
+          "You may not redistribute the model or its assets, modified or not. For example: you can't pass .vroid, VRM or FBX files containing my work to anyone else; models or items I made for you can't go on VRoid Hub as \"Download OK\"; and they can't be uploaded as public avatars in VRChat.",
+          "Using my models or assets knowing they were illegally redistributed, transferred or resold is prohibited.",
+          "They can't be used to slander anyone, or for purposes offensive to public order and morals.",
+          "Violating the VRoid Studio terms of service and guidelines is prohibited.",
+          "If you break any of this, legal action may follow."
+        ]
+      }
+    ]
+  },
+
+  "apply": {
+    "heading": "Start a commission",
+    "intro": "Six steps from first message to finished files.",
+    "needTitle": "What I need from you",
+    "needItems": [
+      "A character reference sheet as a PSD with separate layers — the same thing Live2D modelling asks for.",
+      "If this is an update to an existing model, the .vroid file of the previous one, so the body measurements carry over.",
+      "The full payment before I start.",
+      "Confirmation that you've read and agree with the terms above."
+    ],
+    "steps": [
+      {
+        "title": "Check the queue and send a DM",
+        "body": "Look at the <a href=\"https://trello.com/b/0qJ7U0bc/surcenvtuber-commissions\" target=\"_blank\" rel=\"noopener\">waiting list</a> first, then message me on Twitter or in my Booth inbox with your reference sheet, front and back. The reference sheet is required."
+      },
+      {
+        "title": "I reply with the details",
+        "body": "Price for your specific commission, expected start and finish dates, and anything else worth settling early."
+      },
+      {
+        "title": "You join the waiting list",
+        "body": "If the terms, price and timing work for you, I add you to the list — there's no fee for that. I contact one person at a time in queue order. If you've changed your mind by the time I reach you, I move to the next person, no hard feelings."
+      },
+      {
+        "title": "You pay in full",
+        "body": "When I get back to you, the full payment goes through <a href=\"https://paypal.me/Surcen\" target=\"_blank\" rel=\"noopener\">PayPal</a> in USD."
+      },
+      {
+        "title": "You see three previews",
+        "body": "I send a preview when the body textures are done, when the hair is done, and when the clothes are done. At each of those points you can ask for small changes at no extra cost."
+      },
+      {
+        "title": "I deliver the files",
+        "body": "Files come to you through Google Drive, and I post the result on my social media, tagging your Twitter unless you tell me not to. Private commissions cost 50% more and never get posted anywhere."
+      }
+    ],
+    "buttons": [
+      { "label": "Message me on Twitter", "href": "https://twitter.com/SurcenVtuber", "primary": true },
+      { "label": "Booth inbox", "href": "https://surcen.booth.pm/", "primary": false }
+    ]
+  },
+
+  "footer": {
+    "links": [
+      { "label": "Twitter", "href": "https://twitter.com/SurcenVtuber" },
+      { "label": "Booth", "href": "https://surcen.booth.pm/" },
+      { "label": "Etsy", "href": "https://www.etsy.com/shop/Surcen" }
+    ],
+    "copyright": "Surcen. All models, textures and artwork on this site are mine."
+  }
+}
