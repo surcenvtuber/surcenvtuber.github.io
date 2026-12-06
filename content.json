@@ -383,7 +383,7 @@
     "copyright": "Surcen. All models, textures and artwork on this site are mine."
   },
   "translate": {
-    "enabled": true,
+    "enabled": false,
     "label": "Language",
     "note": "Other languages are machine-translated by Google and may be inaccurate. The English text, including prices and terms, is the official version.",
     "languages": "zh-CN,zh-TW,ja,ko,ms,id,th,vi,es,fr,de,pt,ru,ar"
