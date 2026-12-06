@@ -61,19 +61,15 @@
   },
   "work": {
     "heading": "Work",
-    "intro": "Past commissions and hair presets. Click any image to see it full size.",
+    "intro": "Click any image to see it full size.",
     "categories": [
       {
         "id": "full",
-        "label": "Full models"
+        "label": "Booth"
       },
       {
-        "id": "outfit",
-        "label": "Outfits"
-      },
-      {
-        "id": "hair",
-        "label": "Hair presets"
+        "id": "cmxbj5abz",
+        "label": "Commission"
       }
     ],
     "allLabel": "Everything",
