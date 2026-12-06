@@ -128,6 +128,22 @@ footer small{color:var(--ink-soft);font-size:13.5px}
 
 #loadfail{display:none;padding:70px 0;text-align:center;color:var(--ink-soft)}
 
+/* 语言条（Google 翻译） */
+.langbar{background:var(--veil);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-soft)}
+.langbar .wrap{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:7px 0;min-height:42px}
+.langbar .lb-label{font-weight:600;color:var(--ink)}
+.langbar button{font:inherit;font-size:12px;cursor:pointer;padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.langbar button:hover{border-color:var(--pink);color:var(--pink-deep)}
+.langbar button[hidden]{display:none}
+#google_translate_element:empty{display:none}
+#google_translate_element .goog-te-gadget{font-family:inherit!important;font-size:11.5px!important;color:var(--ink-soft)!important;line-height:1.2}
+#google_translate_element .goog-te-gadget-simple{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:8px;padding:3px 6px!important;font-size:12.5px!important}
+.goog-te-combo{font:inherit;font-size:12.5px;padding:3px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+/* Google 翻译会在页面顶部插一条横幅并把页面往下推，这里关掉，改用上面自己的「显示原文」按钮 */
+.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate,iframe.skiptranslate{display:none!important}
+body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+
 @media (max-width:820px){
   .hero{padding:40px 0 48px}
   .hero .wrap{grid-template-columns:1fr;gap:34px}
@@ -176,6 +192,63 @@ function applyTheme(t){
   loadFonts(t);
 }
 
+const TR_DEFAULT = {
+  enabled: true,
+  label: "Language",
+  note: "Other languages are machine-translated by Google and may be inaccurate. The English text, including prices and terms, is the official version.",
+  languages: "zh-CN,zh-TW,ja,ko,ms,id,th,vi,es,fr,de,pt,ru,ar"
+};
+const trCfg = d => Object.assign({}, TR_DEFAULT, (d && d.translate) || {});
+
+function langbarHtml(t){
+  if (!t.enabled) return "";
+  return `<div class="langbar"><div class="wrap">
+    <span class="lb-label">${esc(t.label)}</span>
+    <div id="google_translate_element"></div>
+    <button type="button" id="trReset" hidden>Show original</button>
+    <span class="lb-note">${esc(t.note)}</span>
+  </div></div>`;
+}
+
+function clearTranslateCookie(){
+  const gone = "googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";
+  document.cookie = gone;
+  document.cookie = gone + ";domain=" + location.hostname;
+  document.cookie = gone + ";domain=." + location.hostname;
+}
+
+function setupTranslate(t){
+  if (!t.enabled) return;
+  // 本地双击打开 / 编辑器预览里不加载 Google 的脚本，只在真正的网站上加载
+  if (!/^https?:$/.test(location.protocol)) return;
+
+  const bar   = document.querySelector(".langbar");
+  const reset = document.getElementById("trReset");
+  const dropBar = () => { if (bar && bar.parentNode) bar.parentNode.removeChild(bar); };
+
+  const sync = () => { if (reset) reset.hidden = !/translated-(ltr|rtl)/.test(document.documentElement.className); };
+  new MutationObserver(sync).observe(document.documentElement, {attributes:true, attributeFilter:["class"]});
+  if (reset) reset.onclick = () => { clearTranslateCookie(); location.reload(); };
+
+  window.googleTranslateElementInit = function(){
+    try{
+      new google.translate.TranslateElement({
+        pageLanguage: "en",
+        includedLanguages: t.languages,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, "google_translate_element");
+    }catch(e){ dropBar(); }
+  };
+  const sc = document.createElement("script");
+  sc.async = true;
+  sc.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+  sc.onerror = dropBar;                     // 被拦截（广告拦截、网络不通）→ 直接收起，不留坏掉的按钮
+  document.body.appendChild(sc);
+  // 在中国大陆这类打不开 Google 的地方，脚本不会报错而是一直卡住：等 8 秒还没出现下拉框就收起
+  setTimeout(() => { if (!document.querySelector(".goog-te-combo")) dropBar(); }, 8000);
+}
+
 function buildHtml(d){
   const h = d.hero||{}, w = d.work||{}, p = d.pricing||{}, t = d.terms||{}, a = d.apply||{}, f = d.footer||{};
 
@@ -201,8 +274,9 @@ function buildHtml(d){
     `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
 
   return `
+  ${langbarHtml(trCfg(d))}
   <header class="nav"><div class="wrap">
-    <a class="brand" href="#top">${esc((d.site||{}).brand)}</a>
+    <a class="brand notranslate" translate="no" href="#top">${esc((d.site||{}).brand)}</a>
     <nav>${navHtml}</nav>
   </div></header>
 
@@ -283,6 +357,7 @@ function render(d){
   applyTheme(d.theme || {});
   document.getElementById("app").innerHTML = buildHtml(d);
   wireGallery(d.work||{}, "images/");
+  setupTranslate(trCfg(d));      // 等内容画完再加载翻译，避免翻译在内容出现之前就跑完了
 }
 
 const lb = document.getElementById("lb"), lbimg = document.getElementById("lbimg");
