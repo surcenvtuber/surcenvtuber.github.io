@@ -4,7 +4,6 @@
     "title": "Surcen — 3D VRoid model artist",
     "description": "Surcen makes VRoid models, outfits and hair presets for VTubers. Commission prices, turnaround times and terms."
   },
-
   "theme": {
     "bg": "#FBF7FA",
     "paper": "#FFFFFF",
@@ -19,14 +18,25 @@
     "bodyFont": "Inter",
     "radius": 22
   },
-
   "nav": [
-    { "label": "Work", "href": "#work" },
-    { "label": "Pricing", "href": "#pricing" },
-    { "label": "Terms", "href": "#terms" },
-    { "label": "Start a commission", "href": "#apply", "cta": true }
+    {
+      "label": "Work",
+      "href": "#work"
+    },
+    {
+      "label": "Pricing",
+      "href": "#pricing"
+    },
+    {
+      "label": "Terms",
+      "href": "#terms"
+    },
+    {
+      "label": "Start a commission",
+      "href": "#apply",
+      "cta": true
+    }
   ],
-
   "hero": {
     "statusText": "See the current queue",
     "statusUrl": "https://trello.com/b/0qJ7U0bc/surcenvtuber-commissions",
@@ -37,82 +47,244 @@
     "imageAlt": "Pixel art of Surcen's studio: a desk with two monitors, a VTuber model on screen, and a cat.",
     "pixelated": true,
     "buttons": [
-      { "label": "Start a commission", "href": "#apply", "primary": true },
-      { "label": "See the work", "href": "#work", "primary": false }
+      {
+        "label": "Start a commission",
+        "href": "#apply",
+        "primary": true
+      },
+      {
+        "label": "See the work",
+        "href": "#work",
+        "primary": false
+      }
     ]
   },
-
   "work": {
     "heading": "Work",
     "intro": "Past commissions and hair presets. Click any image to see it full size.",
     "categories": [
-      { "id": "full", "label": "Full models" },
-      { "id": "outfit", "label": "Outfits" },
-      { "id": "hair", "label": "Hair presets" }
+      {
+        "id": "full",
+        "label": "Full models"
+      },
+      {
+        "id": "outfit",
+        "label": "Outfits"
+      },
+      {
+        "id": "hair",
+        "label": "Hair presets"
+      }
     ],
     "allLabel": "Everything",
     "items": [
-      { "file": "commission-whitetiger2_orig.png", "cat": "full", "alt": "White tiger themed full model commission" },
-      { "file": "commission-moon_orig.png", "cat": "full", "alt": "Moon themed full model commission" },
-      { "file": "commission-han2_orig.png", "cat": "full", "alt": "Full model commission" },
-      { "file": "youtubevideo-ground2_orig.png", "cat": "full", "alt": "Full model commission" },
-      { "file": "website-outfit11.png", "cat": "outfit", "alt": "Outfit commission" },
-      { "file": "website-outfit12.png", "cat": "outfit", "alt": "Outfit commission" },
-      { "file": "website-outfit13.png", "cat": "outfit", "alt": "Outfit commission" },
-      { "file": "website-outfit14.png", "cat": "outfit", "alt": "Outfit commission" },
-      { "file": "website-hairshow.png", "cat": "hair", "alt": "Hair preset" },
-      { "file": "website-hairshow2.png", "cat": "hair", "alt": "Hair preset" },
-      { "file": "website-hairshow3.png", "cat": "hair", "alt": "Hair preset" },
-      { "file": "website-hairshow4.png", "cat": "hair", "alt": "Hair preset" },
-      { "file": "website-hairshow5.png", "cat": "hair", "alt": "Hair preset" },
-      { "file": "website-hairshow6.png", "cat": "hair", "alt": "Hair preset" },
-      { "file": "website-hairshow10_orig.png", "cat": "hair", "alt": "Hair preset" },
-      { "file": "website-hairshow7_orig.png", "cat": "hair", "alt": "Hair preset" },
-      { "file": "website-hairshow8_orig.png", "cat": "hair", "alt": "Hair preset" },
-      { "file": "handsomecoveres.png", "cat": "hair", "alt": "Handsome hair preset" },
-      { "file": "sistercover2coveres2.png", "cat": "hair", "alt": "Sister hair preset" },
-      { "file": "berrycoveres.png", "cat": "hair", "alt": "Berry hair preset" },
-      { "file": "vikingcoveres2.png", "cat": "hair", "alt": "Viking hair preset" },
-      { "file": "wonderlandes2.png", "cat": "hair", "alt": "Wonderland hair preset" },
-      { "file": "sideponytailes6.png", "cat": "hair", "alt": "Side ponytail hair preset" },
-      { "file": "spikycoveres.png", "cat": "hair", "alt": "Spiky hair preset" },
-      { "file": "luxecover5.png", "cat": "hair", "alt": "Luxe hair preset" },
-      { "file": "djcoveres.png", "cat": "hair", "alt": "DJ hair preset" },
-      { "file": "sheepcoveres.png", "cat": "hair", "alt": "Sheep hair preset" },
-      { "file": "devilcoveres2.png", "cat": "hair", "alt": "Devil hair preset" },
-      { "file": "rivercover2.png", "cat": "hair", "alt": "River hair preset" }
+      {
+        "file": "WinterGirl2025_xiaohongshu.png",
+        "cat": "full",
+        "alt": "White tiger themed full model commission"
+      },
+      {
+        "file": "WinterBoy2025_xiaohongshu.png",
+        "cat": "full",
+        "alt": "Moon themed full model commission"
+      },
+      {
+        "file": "Christmas2025_xiaohongshu.png",
+        "cat": "full",
+        "alt": "Full model commission"
+      },
+      {
+        "file": "MatchaBunny_xiaohongshu.png",
+        "cat": "full",
+        "alt": "Full model commission"
+      },
+      {
+        "file": "TechWear_xiaohongshu.png",
+        "cat": "full",
+        "alt": "Outfit commission"
+      },
+      {
+        "file": "website-outfit12.png",
+        "cat": "outfit",
+        "alt": "Outfit commission"
+      },
+      {
+        "file": "website-outfit13.png",
+        "cat": "outfit",
+        "alt": "Outfit commission"
+      },
+      {
+        "file": "website-outfit14.png",
+        "cat": "outfit",
+        "alt": "Outfit commission"
+      },
+      {
+        "file": "website-hairshow.png",
+        "cat": "hair",
+        "alt": "Hair preset"
+      },
+      {
+        "file": "website-hairshow2.png",
+        "cat": "hair",
+        "alt": "Hair preset"
+      },
+      {
+        "file": "website-hairshow3.png",
+        "cat": "hair",
+        "alt": "Hair preset"
+      },
+      {
+        "file": "website-hairshow4.png",
+        "cat": "hair",
+        "alt": "Hair preset"
+      },
+      {
+        "file": "website-hairshow5.png",
+        "cat": "hair",
+        "alt": "Hair preset"
+      },
+      {
+        "file": "website-hairshow6.png",
+        "cat": "hair",
+        "alt": "Hair preset"
+      },
+      {
+        "file": "website-hairshow10_orig.png",
+        "cat": "hair",
+        "alt": "Hair preset"
+      },
+      {
+        "file": "website-hairshow7_orig.png",
+        "cat": "hair",
+        "alt": "Hair preset"
+      },
+      {
+        "file": "website-hairshow8_orig.png",
+        "cat": "hair",
+        "alt": "Hair preset"
+      },
+      {
+        "file": "handsomecoveres.png",
+        "cat": "hair",
+        "alt": "Handsome hair preset"
+      },
+      {
+        "file": "sistercover2coveres2.png",
+        "cat": "hair",
+        "alt": "Sister hair preset"
+      },
+      {
+        "file": "berrycoveres.png",
+        "cat": "hair",
+        "alt": "Berry hair preset"
+      },
+      {
+        "file": "vikingcoveres2.png",
+        "cat": "hair",
+        "alt": "Viking hair preset"
+      },
+      {
+        "file": "wonderlandes2.png",
+        "cat": "hair",
+        "alt": "Wonderland hair preset"
+      },
+      {
+        "file": "sideponytailes6.png",
+        "cat": "hair",
+        "alt": "Side ponytail hair preset"
+      },
+      {
+        "file": "spikycoveres.png",
+        "cat": "hair",
+        "alt": "Spiky hair preset"
+      },
+      {
+        "file": "luxecover5.png",
+        "cat": "hair",
+        "alt": "Luxe hair preset"
+      },
+      {
+        "file": "djcoveres.png",
+        "cat": "hair",
+        "alt": "DJ hair preset"
+      },
+      {
+        "file": "sheepcoveres.png",
+        "cat": "hair",
+        "alt": "Sheep hair preset"
+      },
+      {
+        "file": "devilcoveres2.png",
+        "cat": "hair",
+        "alt": "Devil hair preset"
+      },
+      {
+        "file": "rivercover2.png",
+        "cat": "hair",
+        "alt": "River hair preset"
+      }
     ]
   },
-
   "pricing": {
     "heading": "Pricing and turnaround",
     "intro": "Every commission is quoted individually — the figures below are the starting point, and the wait depends on how full the queue is.",
     "caption": "Prices in USD. Times start counting once payment clears.",
     "columnHeader": "Commission",
-    "columns": ["Basic", "Standard", "Complex"],
+    "columns": [
+      "Basic",
+      "Standard",
+      "Complex"
+    ],
     "rows": [
       {
         "label": "Hair preset",
         "cells": [
-          { "price": "400+", "time": "about 1 week" },
-          { "price": "700+", "time": "about 2 weeks" },
-          { "price": "1000+", "time": "about 3 weeks" }
+          {
+            "price": "400+",
+            "time": "about 1 week"
+          },
+          {
+            "price": "700+",
+            "time": "about 2 weeks"
+          },
+          {
+            "price": "1000+",
+            "time": "about 3 weeks"
+          }
         ]
       },
       {
         "label": "Outfit",
         "cells": [
-          { "price": "400+", "time": "about 2 weeks" },
-          { "price": "700+", "time": "about 3 weeks" },
-          { "price": "1000+", "time": "about 4 weeks" }
+          {
+            "price": "400+",
+            "time": "about 2 weeks"
+          },
+          {
+            "price": "700+",
+            "time": "about 3 weeks"
+          },
+          {
+            "price": "1000+",
+            "time": "about 4 weeks"
+          }
         ]
       },
       {
         "label": "Full model",
         "cells": [
-          { "price": "800+", "time": "2–3 weeks" },
-          { "price": "1400+", "time": "3–4 weeks" },
-          { "price": "2000+", "time": "4–6 weeks" }
+          {
+            "price": "800+",
+            "time": "2–3 weeks"
+          },
+          {
+            "price": "1400+",
+            "time": "3–4 weeks"
+          },
+          {
+            "price": "2000+",
+            "time": "4–6 weeks"
+          }
         ]
       }
     ],
@@ -138,7 +310,6 @@
       }
     ]
   },
-
   "terms": {
     "heading": "Terms of service",
     "intro": "Please read these before you send a request — I'll ask you to confirm you agree with them.",
@@ -224,7 +395,6 @@
       }
     ]
   },
-
   "apply": {
     "heading": "Start a commission",
     "intro": "Six steps from first message to finished files.",
@@ -262,16 +432,32 @@
       }
     ],
     "buttons": [
-      { "label": "Message me on Twitter", "href": "https://twitter.com/SurcenVtuber", "primary": true },
-      { "label": "Booth inbox", "href": "https://surcen.booth.pm/", "primary": false }
+      {
+        "label": "Message me on Twitter",
+        "href": "https://twitter.com/SurcenVtuber",
+        "primary": true
+      },
+      {
+        "label": "Booth inbox",
+        "href": "https://surcen.booth.pm/",
+        "primary": false
+      }
     ]
   },
-
   "footer": {
     "links": [
-      { "label": "Twitter", "href": "https://twitter.com/SurcenVtuber" },
-      { "label": "Booth", "href": "https://surcen.booth.pm/" },
-      { "label": "Etsy", "href": "https://www.etsy.com/shop/Surcen" }
+      {
+        "label": "Twitter",
+        "href": "https://twitter.com/SurcenVtuber"
+      },
+      {
+        "label": "Booth",
+        "href": "https://surcen.booth.pm/"
+      },
+      {
+        "label": "Etsy",
+        "href": "https://www.etsy.com/shop/Surcen"
+      }
     ],
     "copyright": "Surcen. All models, textures and artwork on this site are mine."
   }
