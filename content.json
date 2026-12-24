@@ -397,5 +397,15 @@
     "label": "Language",
     "note": "Other languages are machine-translated by Google and may be inaccurate. The English text, including prices and terms, is the official version.",
     "languages": "zh-CN,zh-TW,ja,ko,ms,id,th,vi,es,fr,de,pt,ru,ar"
+  },
+  "commission": {
+    "open": false,
+    "closedLabel": "Commissions closed",
+    "closedStatus": "Commissions closed for now",
+    "closedHeading": "Commissions",
+    "closedTitle": "Commissions are closed right now",
+    "closedNote": "I'm not taking new commission requests at the moment. Follow me on Twitter to hear when they reopen. The prices, terms and process below are kept for reference.",
+    "closedButtonLabel": "Follow for updates",
+    "closedButtonHref": "https://twitter.com/SurcenVtuber"
   }
 }
