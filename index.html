@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Surcen — 3D VRoid model artist</title>
 <meta name="description" content="">
+<meta name="site-version" content="2026-12-24">
 <link rel="icon" href="images/surcen5.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -128,6 +129,19 @@ footer small{color:var(--ink-soft);font-size:13.5px}
 
 #loadfail{display:none;padding:70px 0;text-align:center;color:var(--ink-soft)}
 
+/* 关闭接单时的样式 */
+.nav nav a.cta.closed{background:var(--veil);color:var(--ink-soft);border:1px solid var(--line);font-weight:600}
+.nav nav a.cta.closed:hover{background:var(--veil);color:var(--ink)}
+.btn-closed{background:var(--veil);color:var(--ink-soft);border-color:var(--line)}
+.btn-closed:hover{background:var(--veil);color:var(--ink);border-color:var(--line)}
+.status.closed{cursor:default}
+.status.closed .dot{background:#C9B8D6}
+.closed-banner{background:var(--veil);border:1px solid var(--line);border-left:5px solid var(--pink);
+  border-radius:var(--r-lg);padding:22px 26px;margin-bottom:30px}
+.closed-banner h3{font-size:19px;margin-bottom:8px}
+.closed-banner p{margin:0;color:var(--ink-soft)}
+.closed-banner .btn{margin-top:16px}
+
 /* 语言条（Google 翻译） */
 .langbar{background:var(--veil);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-soft)}
 .langbar .wrap{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:7px 0;min-height:42px}
@@ -139,8 +153,9 @@ footer small{color:var(--ink-soft);font-size:13.5px}
 #google_translate_element .goog-te-gadget{font-family:inherit!important;font-size:11.5px!important;color:var(--ink-soft)!important;line-height:1.2}
 #google_translate_element .goog-te-gadget-simple{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:8px;padding:3px 6px!important;font-size:12.5px!important}
 .goog-te-combo{font:inherit;font-size:12.5px;padding:3px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
-/* Google 翻译会在页面顶部插一条横幅并把页面往下推，这里关掉，改用上面自己的「显示原文」按钮 */
-.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate,iframe.skiptranslate{display:none!important}
+/* Google 翻译会在页面顶部插一条横幅并把页面往下推，这里只关掉那条横幅，改用上面自己的「显示原文」按钮。
+   注意：不能藏所有 iframe.skiptranslate —— 语言下拉菜单本身也是一个这样的 iframe（goog-te-menu-frame），藏了就点不开 */
+.goog-te-banner-frame{display:none!important}
 body{top:0!important}
 .goog-text-highlight{background:none!important;box-shadow:none!important}
 
@@ -200,6 +215,19 @@ const TR_DEFAULT = {
 };
 const trCfg = d => Object.assign({}, TR_DEFAULT, (d && d.translate) || {});
 
+// 接单状态：线上的 content.json 如果没有这一项，就当作「正在接单」，页面保持原样
+const COMM_DEFAULT = {
+  open: true,
+  closedLabel: "Commissions closed",
+  closedStatus: "Commissions closed for now",
+  closedHeading: "Commissions",
+  closedTitle: "Commissions are closed right now",
+  closedNote: "I'm not taking new commission requests at the moment. Follow me on Twitter to hear when they reopen. The prices, terms and process below are kept for reference.",
+  closedButtonLabel: "Follow for updates",
+  closedButtonHref: "https://twitter.com/SurcenVtuber"
+};
+const commCfg = d => Object.assign({}, COMM_DEFAULT, (d && d.commission) || {});
+
 function langbarHtml(t){
   if (!t.enabled) return "";
   return `<div class="langbar"><div class="wrap">
@@ -246,16 +274,29 @@ function setupTranslate(t){
   sc.onerror = dropBar;                     // 被拦截（广告拦截、网络不通）→ 直接收起，不留坏掉的按钮
   document.body.appendChild(sc);
   // 在中国大陆这类打不开 Google 的地方，脚本不会报错而是一直卡住：等 8 秒还没出现下拉框就收起
-  setTimeout(() => { if (!document.querySelector(".goog-te-combo")) dropBar(); }, 8000);
+  setTimeout(() => {
+    const host = document.getElementById("google_translate_element");
+    if (!host || host.children.length === 0) dropBar();       // Google 的小工具没有出现 → 收起
+  }, 8000);
 }
 
 function buildHtml(d){
   const h = d.hero||{}, w = d.work||{}, p = d.pricing||{}, t = d.terms||{}, a = d.apply||{}, f = d.footer||{};
 
+  const cm = commCfg(d), closed = cm.open === false;
   const navHtml = (d.nav||[]).map(n =>
-    `<a href="${esc(n.href)}"${n.cta ? ' class="cta"' : ''}>${esc(n.label)}</a>`).join("");
+    (closed && n.cta && n.href === "#apply")
+      ? `<a href="#apply" class="cta closed">${esc(cm.closedLabel)}</a>`
+      : `<a href="${esc(n.href)}"${n.cta ? ' class="cta"' : ''}>${esc(n.label)}</a>`).join("");
   const heroBtns = (h.buttons||[]).map(b =>
-    `<a class="btn ${b.primary ? "btn-primary" : "btn-ghost"}" href="${esc(b.href)}">${esc(b.label)}</a>`).join("");
+    (closed && b.primary && b.href === "#apply")
+      ? `<a class="btn btn-closed" href="#apply">${esc(cm.closedLabel)}</a>`
+      : `<a class="btn ${b.primary ? "btn-primary" : "btn-ghost"}" href="${esc(b.href)}">${esc(b.label)}</a>`).join("");
+  const statusHtml = closed
+    ? (cm.closedStatus ? `<span class="status closed"><span class="dot"></span>${esc(cm.closedStatus)}</span>` : "")
+    : (h.statusText ? `<a class="status" href="${esc(h.statusUrl)}" target="_blank" rel="noopener"><span class="dot"></span>${esc(h.statusText)}</a>` : "");
+  const closedBanner = closed ? `<div class="closed-banner"><h3>${esc(cm.closedTitle)}</h3><p>${esc(cm.closedNote)}</p>` +
+    ((cm.closedButtonLabel && cm.closedButtonHref) ? `<a class="btn btn-primary" href="${esc(cm.closedButtonHref)}" target="_blank" rel="noopener">${esc(cm.closedButtonLabel)}</a>` : "") + `</div>` : "";
   const filters = `<button role="tab" data-cat="all" aria-selected="true">${esc(w.allLabel||"Everything")}</button>` +
     (w.categories||[]).map(c => `<button role="tab" data-cat="${esc(c.id)}" aria-selected="false">${esc(c.label)}</button>`).join("");
   const priceHead = `<tr><th scope="col">${esc(p.columnHeader||"")}</th>` +
@@ -283,7 +324,7 @@ function buildHtml(d){
   <main id="top">
     <section class="hero" style="border-top:0"><div class="wrap">
       <div>
-        ${h.statusText ? `<a class="status" href="${esc(h.statusUrl)}" target="_blank" rel="noopener"><span class="dot"></span>${esc(h.statusText)}</a>` : ""}
+        ${statusHtml}
         <h1><span>${esc(h.titleLine1)}</span><span>${esc(h.titleLine2)}</span></h1>
         <p class="tagline">${esc(h.tagline)}</p>
         <div class="actions">${heroBtns}</div>
@@ -314,10 +355,11 @@ function buildHtml(d){
     </div></section>
 
     <section id="apply"><div class="wrap">
-      <div class="head"><h2>${esc(a.heading)}</h2><p>${esc(a.intro)}</p></div>
+      <div class="head"><h2>${esc(closed ? cm.closedHeading : a.heading)}</h2>${closed ? "" : `<p>${esc(a.intro)}</p>`}</div>
+      ${closedBanner}
       <div class="need"><h3>${esc(a.needTitle)}</h3><ul>${(a.needItems||[]).map(i=>`<li>${i}</li>`).join("")}</ul></div>
       <ol class="steps">${steps}</ol>
-      <div class="actions" style="margin-top:36px">${applyBtns}</div>
+      ${closed ? "" : `<div class="actions" style="margin-top:36px">${applyBtns}</div>`}
     </div></section>
   </main>
 
