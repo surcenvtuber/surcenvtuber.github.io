@@ -31,7 +31,6 @@ window.TOOLS = {
       ] },
     { group: "Blender",
       items: [
-        { name: "Hair Auto Rig V2", booth: 8575041, ja: "板ポリの髪にボーン・ウェイト・揺れを自動設定", en: "Bones, weights and physics for card hair, set up automatically" },
         { name: "VRM Toggle Helper", booth: 8651657, ja: "アクセサリーの表示・非表示を切り替え（VRM 0.x）", en: "Show or hide accessories with a toggle (VRM 0.x)" },
         { name: "VRM Collider UX", booth: 8656776, ja: "Spring Bone のコライダーを見やすく編集（VRM 0.x）", en: "Easier Spring Bone collider editing (VRM 0.x)" },
         { name: "VRM Spring Bone Preview", booth: 8575815, ja: "Spring Bone の揺れを Blender で確認", en: "Preview Spring Bone movement in Blender" }
