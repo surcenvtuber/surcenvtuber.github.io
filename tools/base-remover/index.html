@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VRoid Base Template Remover</title>
+<meta name="description" content="VRoid で消せない最初のテンプレートを置き換える無料ツール。 Replace the first template that VRoid will not let you delete, free in your browser.">
+<meta property="og:title" content="VRoid Base Template Remover"><meta property="og:description" content="VRoid で消せない最初のテンプレートを置き換える無料ツール。 / Replace the first template that VRoid will not let you delete, free in your browser."><meta property="og:image" content="https://surcenvtuber.github.io/tools/img/base-remover.webp"><meta property="og:url" content="https://surcenvtuber.github.io/tools/base-remover/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../images/surcen5.png">
+
+<style>
+:root{--bg:#F1EFFA;--card:#fff;--ink:#221C3A;--ink2:#625A80;--rule:#DAD4EE;--ac:#6A4FD0;--ac2:#4A33A6;--soft:#EEEAFB;--warn:#8A5A00;--warnbg:#FFF4DC;--err:#A3283A;--errbg:#FCEBEE}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Microsoft YaHei","Malgun Gothic",sans-serif;padding:28px 16px 90px}
+.wrap{max-width:920px;margin:0 auto}
+header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+h1{font-size:27px;line-height:1.2;margin:0;letter-spacing:-.02em}
+.sub{color:var(--ink2);margin:6px 0 20px;max-width:60ch}
+.langs{display:flex;border:1px solid var(--rule);border-radius:9px;overflow:hidden;background:var(--card)}
+.langs button{border:0;background:none;color:var(--ink2);font:inherit;font-size:13px;padding:6px 11px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ac);color:#fff}
+button:focus-visible,input:focus-visible,#drop:focus-visible{outline:3px solid #B9A9F5;outline-offset:2px}
+#drop{border:2px dashed #BDB0E8;border-radius:16px;background:var(--card);padding:32px 18px;text-align:center;cursor:pointer}
+#drop.hot,#drop:hover{border-color:var(--ac);background:var(--soft)}
+#drop b{font-size:17px}#drop div{color:var(--ink2);font-size:13.5px;margin-top:4px}
+.opts{background:var(--card);border-radius:14px;padding:12px 16px;margin:14px 0;display:grid;gap:6px}
+.opts label{display:flex;gap:9px;align-items:flex-start;cursor:pointer}
+input[type=checkbox]{width:17px;height:17px;margin:3px 0 0;accent-color:var(--ac);flex:none}
+.hint{color:var(--ink2);font-size:13px}
+.item{background:var(--card);border-radius:16px;padding:18px;margin-bottom:14px}
+.top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ttl{flex:1 1 200px;min-width:0}.ttl b{display:block;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+.ttl span{color:var(--ink2);font-size:13.5px}
+.btn{border:0;border-radius:10px;background:var(--ac);color:#fff;font:inherit;font-weight:600;padding:9px 18px;cursor:pointer}
+.btn:hover{background:var(--ac2)}.btn:disabled{opacity:.5;cursor:default}
+.btn.q{background:none;color:var(--ink2);font-weight:400;padding:9px 8px}.btn.q:hover{color:var(--err)}
+.pair{display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;gap:6px}
+.pair figure{margin:0}.pair canvas,.pair img{border:1px solid var(--rule);width:100%;display:block;border-radius:10px;background:var(--soft)}
+.pair figcaption{font-size:12.5px;color:var(--ink2);text-align:center;margin-top:3px}
+.pair i{font-style:normal;color:var(--ac);font-size:20px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin-top:16px}
+.cell h3{font-size:13.5px;margin:0 0 6px;font-weight:600;overflow-wrap:anywhere}
+.lay{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer;margin-top:5px;overflow-wrap:anywhere}
+.note{border-radius:10px;padding:9px 13px;margin-top:12px;font-size:13.5px;background:var(--warnbg);color:var(--warn);overflow-wrap:anywhere}
+.note.err{background:var(--errbg);color:var(--err)}
+#bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);border-top:1px solid var(--rule);padding:11px 16px;display:flex;justify-content:center;gap:14px;align-items:center}
+[hidden]{display:none!important}
+@media(max-width:560px){.sub{margin-bottom:4px}.langs{margin-bottom:16px}}
+details{background:var(--card);border-radius:14px;padding:12px 18px;margin-top:20px}summary{cursor:pointer;font-weight:600}
+details li{margin:5px 0}footer{color:var(--ink2);font-size:13px;margin-top:18px}a{color:var(--ac2)}
+
+.lead{display:grid;grid-template-columns:minmax(0,210px) 34px minmax(0,1fr);gap:14px;margin-top:18px;align-items:start}
+.lead>i{font-style:normal;color:var(--ac);font-size:24px;text-align:center;align-self:center}
+.lead h3{font-size:13.5px;margin:0 0 8px;font-weight:600}
+.opt2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tc{display:block;border:2px solid var(--rule);border-radius:13px;padding:9px;background:var(--card);position:relative;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+label.tc{cursor:pointer}label.tc:hover{border-color:#B9A9F5}label.tc:has(input:checked){border-color:var(--ac);background:var(--soft)}label.tc:has(input:focus-visible){outline:3px solid #B9A9F5;outline-offset:2px}
+.tc canvas{width:100%;aspect-ratio:1;object-fit:contain;display:block;border-radius:8px;background:repeating-conic-gradient(#ECE8F8 0 25%,#fff 0 50%) 0 0/18px 18px;margin-bottom:7px}
+.tc b{display:block}.tc span{color:var(--ink2)}.tc input{position:absolute;top:14px;left:14px;width:19px;height:19px;margin:0;accent-color:var(--ac)}
+.tc.rm{border-color:#EBC3CB;background:var(--errbg)}.tc.rm canvas{opacity:.55}.tc.rm b{color:var(--err)}
+.exp{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:18px;border-top:1px solid var(--rule);padding-top:16px}
+.exp label{flex:1 1 240px;font-size:13px;color:var(--ink2)}.exp input{display:block;width:100%;font:inherit;font-size:15px;color:var(--ink);padding:8px 11px;border:1px solid var(--rule);border-radius:9px;margin-top:3px;background:#fff}
+@media(max-width:620px){.lead{grid-template-columns:1fr}.lead>i{transform:rotate(90deg)}.lead>div:first-child .tc{max-width:190px}.opt2{grid-template-columns:1fr 1fr}}
+.home{display:inline-block;font-size:13.5px;margin-bottom:12px;text-decoration:none}.home:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a href="../" style="display:inline-block;font-size:13.5px;margin-bottom:12px;text-decoration:none;color:#4A33A6">← Surcen VRoid Tools</a>
+<header><div><h1>VRoid Base Template Remover</h1><p class="sub" data-t="sub"></p></div><div class="langs" id="langs"></div></header>
+<div id="drop" role="button" tabindex="0"><b data-t="drop"></b><div data-t="drop2"></div></div>
+<input type="file" id="file" multiple hidden>
+<div id="msgs" aria-live="polite" style="margin-top:14px"></div>
+<div id="list"></div>
+<details><summary data-t="g_t"></summary><ul id="guide"></ul></details>
+<footer><span data-t="foot"></span> · v1.0.0 · Surcen <a href="https://surcen.booth.pm/items/9220426" target="_blank" rel="noopener">BOOTH</a></footer>
+</div>
+<script>
+'use strict';
+//<<<CORE
+const te=new TextEncoder(), td=new TextDecoder('utf-8');
+/* ---------- zip：没改过的条目原样搬运，只重压改过的 ---------- */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(b,c=0){c=~c>>>0;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8);return ~c>>>0;}
+async function pipe(b,s){return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());}
+const inflRaw=b=>pipe(b,new DecompressionStream('deflate-raw')), deflRaw=b=>pipe(b,new CompressionStream('deflate-raw'));
+const inflZ=b=>pipe(b,new DecompressionStream('deflate')), deflZ=b=>pipe(b,new CompressionStream('deflate'));
+async function unzip(buf){
+  const b=new Uint8Array(buf), d=new DataView(b.buffer,b.byteOffset,b.byteLength);
+  let e=b.length-22; while(e>=0&&d.getUint32(e,true)!==0x06054b50) e--;
+  if(e<0) throw Error('E_ZIP');
+  const n=d.getUint16(e+10,true); let p=d.getUint32(e+16,true); const out=[];
+  for(let i=0;i<n;i++){
+    if(d.getUint32(p,true)!==0x02014b50) throw Error('E_ZIP');
+    const flag=d.getUint16(p+8,true),method=d.getUint16(p+10,true),time=d.getUint32(p+12,true),crc=d.getUint32(p+16,true),
+      cs=d.getUint32(p+20,true),us=d.getUint32(p+24,true),nl=d.getUint16(p+28,true),xl=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),off=d.getUint32(p+42,true);
+    if(flag&1||(method!==0&&method!==8)) throw Error('E_ZIP');
+    const name=td.decode(b.subarray(p+46,p+46+nl));
+    const s=off+30+d.getUint16(off+26,true)+d.getUint16(off+28,true), raw=b.slice(s,s+cs);
+    const data=method===8?await inflRaw(raw):raw;
+    if(data.length!==us||crc32(data)!==crc) throw Error('E_ZIP');
+    out.push({name,method,time,crc,raw,data}); p+=46+nl+xl+cl;
+  }
+  return out;
+}
+/* entries: {name,data} 或带 raw 的原条目；data 被换掉时 raw 要清空 */
+async function zip(entries){
+  const parts=[],cd=[]; let off=0;
+  for(const e of entries){
+    let raw=e.raw,method=e.method,crc=e.crc;
+    if(!raw){ crc=crc32(e.data); raw=e.store?e.data:await deflRaw(e.data); method=e.store?0:8; }
+    const nm=te.encode(e.name), h=new DataView(new ArrayBuffer(30)), c=new DataView(new ArrayBuffer(46)), t=e.time||0x5B9B0000;
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(8,method,true);h.setUint32(10,t,true);
+    h.setUint32(14,crc,true);h.setUint32(18,raw.length,true);h.setUint32(22,e.data.length,true);h.setUint16(26,nm.length,true);
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x800,true);c.setUint16(10,method,true);c.setUint32(12,t,true);
+    c.setUint32(16,crc,true);c.setUint32(20,raw.length,true);c.setUint32(24,e.data.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    parts.push(new Uint8Array(h.buffer),nm,raw); cd.push(new Uint8Array(c.buffer),nm); off+=30+nm.length+raw.length;
+  }
+  const cl=cd.reduce((a,x)=>a+x.length,0), z=new DataView(new ArrayBuffer(22));
+  z.setUint32(0,0x06054b50,true);z.setUint16(8,entries.length,true);z.setUint16(10,entries.length,true);z.setUint32(12,cl,true);z.setUint32(16,off,true);
+  return cat([...parts,...cd,new Uint8Array(z.buffer)]);
+}
+function cat(a){let n=0;for(const x of a)n+=x.length;const o=new Uint8Array(n);n=0;for(const x of a){o.set(x,n);n+=x.length;}return o;}
+
+/* ---------- protobuf ---------- */
+function rv(b,p){let r=0,m=1,c;do{if(p>=b.length)throw Error('E_PB');c=b[p++];r+=(c&127)*m;m*=128;}while(c&128);return[r,p];}
+function wv(n){const o=[];while(n>127){o.push(n%128|128);n=Math.floor(n/128);}o.push(n);return new Uint8Array(o);}
+/* 返回 [{f,w,s,a,e}]：s=字段起点，a..e=内容范围（都是 b 里的绝对位置） */
+function fields(b,a=0,e=b.length){
+  const out=[];let p=a;
+  while(p<e){const s=p;let k,v;[k,p]=rv(b,p);const f=Math.floor(k/8),w=k&7;if(!f)throw Error('E_PB');let q=p;
+    if(w===0)[v,p]=rv(b,p);else if(w===1)p+=8;else if(w===5)p+=4;else if(w===2){[v,p]=rv(b,p);q=p;p+=v;}else throw Error('E_PB');
+    if(p>e)throw Error('E_PB');out.push({f,w,s,a:q,e:p});}
+  return out;
+}
+/* 沿路径收集子消息范围 */
+function sel(b,path,rs=[{a:0,e:b.length}]){for(const f of path){const n=[];for(const r of rs)for(const x of fields(b,r.a,r.e))if(x.f===f&&x.w===2)n.push(x);rs=n;}return rs;}
+const str=(b,r)=>r?td.decode(b.subarray(r.a,r.e)):'';
+/* 沿路径替换内容，自动重算每层长度。fn(content,index) 返回新内容 */
+async function edit(b,path,fn,ctx={i:0}){
+  if(!path.length) return fn(b,ctx.i++);
+  const out=[];
+  for(const x of fields(b)){
+    if(x.f===path[0]&&x.w===2){const v=await edit(b.slice(x.a,x.e),path.slice(1),fn,ctx);out.push(wv(x.f*8+2),wv(v.length),v);}
+    else out.push(b.subarray(x.s,x.e));
+  }
+  return cat(out);
+}
+
+const isPNG=b=>b.length>32&&b[0]===0x89&&b[1]===0x50&&b[2]===0x4e&&b[3]===0x47;
+const one=(b,r,...path)=>r&&sel(b,path,[r])[0];
+
+/* ---------- 移除基底模板，把另一个模板顶上去（照 vroid_template_tool.py 的选项 3） ---------- */
+const same=(a,b)=>{if(a.length!==b.length)return false;for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true;};
+const latin=b=>new TextDecoder('latin1').decode(b);
+function hex32(){const a=new Uint8Array(16);crypto.getRandomValues(a);return[...a].map(x=>x.toString(16).padStart(2,'0')).join('');}
+const ADD='Common.AdditionalClothingTemplate',MASK='AdditionalClothingSkinAlphaMask',LAYER=[3,2,5,6,3,1],DIR='v1customitem/transferables/';
+const refId=(b,r)=>str(b,one(b,r,2));
+async function load(buf,file){
+  const ents=await unzip(buf),get=n=>ents.find(e=>e.name===n),metaE=get('v1customitem/meta.json'),g=ents.find(e=>/\.transferablegroup$/.test(e.name));
+  if(!metaE||!g)throw Error('E_NOTITEM');
+  const meta=JSON.parse(td.decode(metaE.data)),slot=(meta.rootTransferableGroupTypeId||'').split('.').pop();
+  if(!/Clothing/.test(str(g.data,sel(g.data,[3])[0])))throw Error('E_KIND');
+  const refs=sel(g.data,[4]).map(r=>refId(g.data,r)),tpls=[];
+  for(const id of refs){const e=get(DIR+id);if(!id||!e)throw Error('E_SELF');
+    const b=e.data;if(!same(await edit(b,LAYER,x=>x),b)||sel(g.data,[5]).filter(r=>refId(g.data,r)===id).length>1)throw Error('E_SELF');
+    const type=str(b,sel(b,[2])[0]);if(type.endsWith(MASK))continue;
+    const m=/SubmeshKey\.N00_([A-Za-z0-9_]+?)_\d\d_(?:CLOTH|HAIR|SKIN)/.exec(latin(b));
+    let nm=sel(b,[1,6,1])[0];nm=nm&&(sel(b,[1,6,1,1])[0]?str(b,sel(b,[1,6,1,1])[0]):str(b,nm));
+    tpls.push({id,type,base:!type.endsWith(ADD),tpl:m?m[1]:'',name:(nm||'').replace(/[\x00-\x1f]/g,''),
+      layers:sel(b,LAYER).map(L=>({name:str(b,one(b,L,2)),hidden:!fields(b,L.a,L.e).some(x=>x.f===5&&x.w===0&&b[x.a]===1),png:one(b,L,7,2)})).filter(l=>l.png).map(l=>({...l,png:b.slice(l.png.a,l.png.e)}))});}
+  if(ents.filter(e=>/\.transferable$/.test(e.name)).length!==refs.length)throw Error('E_SELF');
+  const base=tpls.filter(t=>t.base),adds=tpls.filter(t=>!t.base);
+  if(base.length!==1)throw Error('E_SELF');
+  if(!adds.length)throw Error('E_ONLY');
+  return{file,ents,meta,slot,g:g.name,name:meta.displayName||'',thumb:(get('thumbnails/thumbnail.png')||{}).data,base:base[0],adds};
+}
+async function dropRefs(b,id){                       // 删 group 里指向它的 4（引用）和 5（属性绑定）
+  return cat(fields(b).filter(x=>!((x.f===4||x.f===5)&&x.w===2&&refId(b,x)===id)).map(x=>b.subarray(x.s,x.e)));
+}
+async function build(it,pick,name){
+  if(!it.adds.some(a=>a.id===pick))throw Error('E_SELF');
+  const out=it.ents.filter(e=>e.name!==DIR+it.base.id).map(e=>({...e}));
+  const put=(n,d)=>{const e=out.find(x=>x.name===n);if(!same(e.data,d)){e.data=d;e.raw=null;}};
+  const g=out.find(e=>e.name===it.g),p=out.find(e=>e.name===DIR+pick);
+  put(g.name,await dropRefs(g.data,it.base.id));
+  put(p.name,await edit(p.data,[2],()=>te.encode('TransferableType.N00.'+it.slot)));
+  if(name&&name!==it.name){
+    const m=out.find(e=>e.name==='v1customitem/meta.json');
+    put(m.name,te.encode(td.decode(m.data).replace(/("displayName"\s*:\s*)"(?:[^"\\]|\\.)*"/,(_,a)=>a+JSON.stringify(name))));
+    put(g.name,await edit(g.data,[1,6,1,1],()=>te.encode(name)));
+  }
+  /* 编号一律换新，才能和原版放在同一个模型里；出处（1.7）里的编号不碰 */
+  const ids=new Map(),RX=/user[_\/]VRoid[_\/][A-Za-z]+[_\/]([0-9a-f]{32})/g,add=s=>{for(const m of s.matchAll(RX))if(!ids.has(m[1]))ids.set(m[1],hex32());};
+  for(const e of out){add(e.name);if(/meta\.json$/.test(e.name))add(td.decode(e.data));
+    if(/\.transferable(group)?$/.test(e.name))for(const f of[2,4])add(str(e.data,sel(e.data,[1,f])[0]));}
+  for(const e of out){let nm=e.name;for(const[a,c]of ids)nm=nm.split(a).join(c);
+    if(!/thumbnail|basetransferable/.test(nm)){const s=latin(e.data);let d=null;
+      for(const[a,c]of ids){let i=-1;while((i=s.indexOf(a,i+1))>=0){if(s.slice(i-9,i)==='Template_')continue;d=d||e.data.slice();for(let k=0;k<32;k++)d[i+k]=c.charCodeAt(k);}}
+      if(d){e.data=d;e.raw=null;}}
+    e.name=nm;}
+  const z=await zip(out),chk=await load0(z);          // 写完再读回来核对
+  if(chk.base!==1||chk.miss||chk.n!==it.adds.length)throw Error('E_SELF');
+  return z;
+}
+async function load0(z){const E=await unzip(z),g=E.find(e=>/\.transferablegroup$/.test(e.name)).data;let base=0,n=0,miss=0;
+  for(const r of sel(g,[4])){const e=E.find(x=>x.name===DIR+refId(g,r));if(!e){miss=1;continue;}const t=str(e.data,sel(e.data,[2])[0]);if(t.endsWith(MASK))continue;n++;if(!t.endsWith(ADD))base++;}
+  for(const r of sel(g,[5]))if(!E.some(x=>x.name===DIR+refId(g,r)))miss=1;
+  return{base,n,miss};}
+
+const I18N={
+zh:{sub:'VRoid 里删不掉第一个模板（基底模板）。这个工具把它移除，再让你选另一个模板顶上去。文件只在你的浏览器里处理，不会上传。',drop:'拖入服装的 .vroidcustomitem，或点这里选择',drop2:'可以一次放多个',
+rm:'会被移除',pick:'选一个模板顶上',pick1:'由这个模板顶上',name:'显示名称',save:'导出',need:'先选一个模板',remove:'移除此文件',busy:'处理中…',tpl:'模板',layers:'图层：',hid:'隐藏',noname:'未命名图层',thumbn:'缩略图会保持原样，导入 VRoid 后再重拍即可。',
+E_ZIP:'不是有效的 .vroidcustomitem，或文件已损坏。',E_NOTITEM:'里面没有 custom item 资料。',E_KIND:'只支持服装，发型和配饰没有多个模板。',E_ONLY:'这件只有一个模板，没有别的模板可以顶上。请先在 VRoid 里加一个模板再导出。',E_SELF:'文件结构和已知格式不同，为避免改坏已停止处理。',E_PB:'文件结构和已知格式不同，为避免改坏已停止处理。',
+g_t:'使用说明与限制',guide:['一件服装最多放 5 个模板。移除第一个之后，就能空出一个位置加新的模板。','被移除的模板，连同它的贴图图层会一起消失；其他模板的贴图和参数不变。','导出的文件会换新编号，可以和原版放在同一个模型里。','请保留原文件，并先导入到备份的模型测试。','处理别人的作品前，请先确认对方的使用条款。'],foot:'非官方工具，与 pixiv 无关'},
+en:{sub:'VRoid does not let you delete the first (base) template of an outfit. This tool removes it and puts another template of your choice in its place. Files are processed in your browser and never uploaded.',drop:'Drop clothing .vroidcustomitem files, or click to choose',drop2:'Several at once is fine',
+rm:'Will be removed',pick:'Choose its replacement',pick1:'This one takes its place',name:'Display name',save:'Export',need:'Choose a template first',remove:'Remove file',busy:'Working…',tpl:'Template',layers:'Layers: ',hid:'hidden',noname:'unnamed layer',thumbn:'The thumbnail stays as it was. You can retake it in VRoid after importing.',
+E_ZIP:'Not a valid .vroidcustomitem, or the file is damaged.',E_NOTITEM:'No custom item data inside.',E_KIND:'Clothing only. Hair and accessories do not have several templates.',E_ONLY:'This item has only one template, so nothing can take its place. Add another template in VRoid and export it again first.',E_SELF:'The file structure differs from the known format, so processing stopped to avoid damaging it.',E_PB:'The file structure differs from the known format, so processing stopped to avoid damaging it.',
+g_t:'How it works and limits',guide:['An outfit holds up to 5 templates. Removing the first one frees a place for a new template.','The removed template goes together with its texture layers. Textures and settings of the other templates do not change.','The exported file gets new IDs, so it can sit next to the original in the same model.','Keep the original file and test on a copy of your model first.','Check the creator\'s terms before editing someone else\'s work.'],foot:'Unofficial tool, not affiliated with pixiv'},
+ja:{sub:'VRoid では、衣装の最初のテンプレート（ベーステンプレート）を削除できません。このツールで取り除き、代わりに使うテンプレートを選べます。処理はブラウザ内だけで行い、アップロードはしません。',drop:'衣装の .vroidcustomitem をドロップ、またはクリックして選択',drop2:'複数まとめて読み込めます',
+rm:'削除されるテンプレート',pick:'代わりのテンプレートを選択',pick1:'このテンプレートが代わりになります',name:'表示名',save:'書き出し',need:'テンプレートを選んでください',remove:'外す',busy:'処理中…',tpl:'テンプレート',layers:'レイヤー：',hid:'非表示',noname:'名称なし',thumbn:'サムネイルは元のままです。VRoid に読み込んだあとで撮り直せます。',
+E_ZIP:'有効な .vroidcustomitem ではないか、ファイルが壊れています。',E_NOTITEM:'カスタムアイテムのデータがありません。',E_KIND:'衣装専用です。髪型とアクセサリーには対応していません。',E_ONLY:'テンプレートが 1 つしかないため、代わりにできるものがありません。先に VRoid でテンプレートを追加して書き出してください。',E_SELF:'既知の形式と構造が異なるため、破損を防ぐために処理を中止しました。',E_PB:'既知の形式と構造が異なるため、破損を防ぐために処理を中止しました。',
+g_t:'使い方と制限',guide:['1 つの衣装に入れられるテンプレートは 5 つまでです。最初の 1 つを取り除くと、新しいテンプレートを追加できます。','削除したテンプレートのテクスチャレイヤーも一緒に消えます。ほかのテンプレートのテクスチャと設定は変わりません。','書き出したファイルは新しい ID になるため、元のアイテムと同じモデルに入れられます。','元ファイルを残し、複製したモデルでお試しください。','他の方の作品を編集する前に、利用規約をご確認ください。'],foot:'非公式ツールです。pixiv とは関係ありません'},
+ko:{sub:'VRoid 에서는 의상의 첫 번째(베이스) 템플릿을 삭제할 수 없습니다. 이 도구로 제거하고, 대신할 템플릿을 고를 수 있습니다. 파일은 브라우저 안에서만 처리되며 업로드되지 않습니다.',drop:'의상 .vroidcustomitem 을 끌어 놓거나 클릭해 선택',drop2:'여러 개를 한 번에 넣을 수 있습니다',
+rm:'제거될 템플릿',pick:'대신할 템플릿 선택',pick1:'이 템플릿이 대신합니다',name:'표시 이름',save:'내보내기',need:'템플릿을 먼저 선택하세요',remove:'제거',busy:'처리 중…',tpl:'템플릿',layers:'레이어: ',hid:'숨김',noname:'이름 없음',thumbn:'썸네일은 그대로입니다. VRoid 에서 불러온 뒤 다시 찍을 수 있습니다.',
+E_ZIP:'올바른 .vroidcustomitem 이 아니거나 파일이 손상되었습니다.',E_NOTITEM:'커스텀 아이템 데이터가 없습니다.',E_KIND:'의상 전용입니다. 헤어와 액세서리는 지원하지 않습니다.',E_ONLY:'템플릿이 하나뿐이라 대신할 것이 없습니다. 먼저 VRoid 에서 템플릿을 추가해 내보내 주세요.',E_SELF:'알려진 형식과 구조가 달라 손상을 막기 위해 처리를 중단했습니다.',E_PB:'알려진 형식과 구조가 달라 손상을 막기 위해 처리를 중단했습니다.',
+g_t:'사용법과 제한',guide:['의상 하나에 템플릿은 5개까지 넣을 수 있습니다. 첫 번째를 제거하면 새 템플릿을 추가할 자리가 생깁니다.','제거한 템플릿의 텍스처 레이어도 함께 사라집니다. 다른 템플릿의 텍스처와 설정은 바뀌지 않습니다.','내보낸 파일은 새 ID 를 가지므로 원본과 같은 모델에 함께 둘 수 있습니다.','원본을 보관하고 복사한 모델에서 먼저 시험하세요.','다른 사람의 작품을 편집하기 전에 이용 약관을 확인하세요.'],foot:'비공식 도구이며 pixiv 와 관련이 없습니다'}};
+const TPL={"013_01_Tops":["披风（主体）", "Cape (Main)", "ケープ（本体）", "케이프(본체)"],"013_02_Tops":["披风（领子）", "Cape (Collar)", "ケープ（襟）", "케이프(칼라)"],"013_03_Tops":["披风（高领）", "Cape (High Collar)", "ケープ（ハイカラー）", "케이프(하이 칼라)"],"013_04_Tops":["兜帽", "Hood", "フード", "후드"],"013_05_Tops":["兜帽（带耳朵）", "Hood (with Ears)", "フード（耳付き）", "후드(귀 포함)"],"013_06_Tops":["兜帽（放下）", "Hood (Down)", "フード（下ろした状態）", "후드(내린 상태)"],"002_03_Tops":["连衣裙（短袖）","Dress (Short Sleeve)","ワンピース（半袖）","원피스(반팔)"],"008_01_Shoes":["长靴","Long Boots","ロングブーツ","롱부츠"],"002_01_Tops": ["连衣裙（长袖）", "Dress (Long Sleeve)", "ワンピース（長袖）", "원피스(긴팔)"], "001_02_Tops": ["制服背心（长袖）", "Uniform Vest (Long Sleeve)", "制服ベスト（長袖）", "교복 조끼(긴팔)"], "001_01_Tops": ["制服背心（短袖）", "Uniform Vest (Short Sleeve)", "制服ベスト（半袖）", "교복 조끼(반팔)"], "004_01_Tops": ["T恤", "T-Shirt", "Tシャツ", "티셔츠"], "005_01_Tops": ["连帽卫衣", "Hoodie", "パーカー", "후드"], "007_01_Tops": ["长款大衣（高领）", "Long Coat (High Neck)", "ロングコート（ハイネック）", "롱코트(하이넥)"], "007_03_Tops": ["长款大衣（立领）", "Long Coat (Stand-up Collar)", "ロングコート（スタンドカラー）", "롱코트(스탠드칼라)"], "003_01_Tops": ["迷你T恤", "Mini T-Shirt", "ミニTシャツ", "크롭 티셔츠"], "010_01_Onepiece": ["连体衣", "Body Suit", "ボディースーツ", "보디슈트"], "007_01_Accessory_Tie": ["领带", "Necktie", "ネクタイ", "넥타이"], "007_02_Accessory_Tie": ["细绳领带", "String Tie", "ストリングタイ", "스트링 타이"], "001_01_Accessory_Tie": ["短领带", "Short Tie", "ショートタイ", "짧은 넥타이"], "001_02_Accessory_Tie": ["蝴蝶结领结", "Pussycat Bow", "リボンタイ", "리본 타이"]};
+const SLOT={HairFront:['前发','Front hair','前髪','앞머리'],HairBack:['后发','Back hair','後ろ髪','뒷머리'],AllHair:['一体型头发','Overall hair','一体型','일체형'],HairTied:['挂发','Extensions','つけ髪','붙임머리'],HairSideburns:['侧发','Side hair','横髪','옆머리'],HairAhoge:['呆毛','Ahoge','アホ毛','아호게'],HairHanege:['翘毛','Extra hair','はね毛','뻗친 머리'],BaseHair:['底发','Base hair','ベースヘアー','베이스 헤어'],Tops:['上衣','Tops','トップス','상의'],Bottoms:['下装','Bottoms','ボトムス','하의'],Onepiece:['连衣裙','One-piece','ワンピース','원피스'],InnerTop:['内衣（上）','Inner top','インナー上','이너 상의'],InnerBottom:['内衣（下）','Inner bottom','インナー下','이너 하의'],Socks:['袜子','Socks','靴下','양말'],Shoes:['鞋子','Shoes','靴','신발'],NeckAccessory:['颈饰','Neck accessory','首アクセサリー','목 장식'],ArmAccessory:['腕饰','Arm accessory','腕アクセサリー','팔 장식']};
+const LS=['zh','en','ja','ko'],$=s=>document.querySelector(s);
+let L=(()=>{let s;try{s=localStorage.getItem('vbt_lang');}catch(_){}if(LS.includes(s))return s;const n=(navigator.language||'').slice(0,2);return LS.includes(n)?n:'en';})();
+const t=k=>I18N[L][k],items=[],errs=[];
+const el=(tag,p={},...c)=>{const e=Object.assign(document.createElement(tag),p);e.append(...c);return e;};
+function lang(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $('#guide').replaceChildren(...t('guide').map(x=>el('li',{textContent:x})));
+  $('#langs').replaceChildren(...LS.map((l,i)=>{const b=el('button',{textContent:['中文','EN','日本語','한국어'][i],onclick(){L=l;try{localStorage.setItem('vbt_lang',l);}catch(_){}lang();render();}});b.setAttribute('aria-pressed',l===L);return b;}));}
+async function draw(cv,p){                       // 把可见图层叠起来当预览
+  cv.width=cv.height=300;const g=cv.getContext('2d');g.imageSmoothingQuality='high';
+  for(const l of p.layers){if(l.hidden||!isPNG(l.png))continue;try{l.bmp=l.bmp||await createImageBitmap(new Blob([l.png],{type:'image/png'}),{resizeWidth:300,resizeQuality:'high'});const h=l.bmp.height*300/l.bmp.width;g.drawImage(l.bmp,0,(300-h)/2,300,h);}catch(_){}}
+}
+function info(p){const li=LS.indexOf(L),nm=p.name&&!TPL[p.tpl]?p.name:(TPL[p.tpl]||[])[li]||p.name||(p.tpl?t('tpl')+' '+p.tpl:t('tpl'));
+  const cv=el('canvas');cv.setAttribute('role','img');cv.setAttribute('aria-label',nm);draw(cv,p);
+  return[cv,el('b',{textContent:nm}),el('span',{textContent:t('layers')+[...p.layers].reverse().map(l=>(l.name||t('noname'))+(l.hidden?`（${t('hid')}）`:'')).join(' / ')})];}
+function card(it,n){
+  const li=LS.indexOf(L),save=el('button',{className:'btn',onclick:()=>run(it,save)}),nameI=el('input',{type:'text',value:it.newName,oninput(){it.newName=this.value;}});
+  const upd=()=>{save.disabled=!it.pick;save.textContent=t(it.pick?'save':'need');};
+  const c=el('section',{className:'item'},el('div',{className:'top'},el('div',{className:'ttl'},el('b',{textContent:it.name||it.file}),el('span',{textContent:(SLOT[it.slot]||[it.slot,it.slot,it.slot,it.slot])[li]})),
+    el('button',{className:'btn q',textContent:t('remove'),onclick(){items.splice(items.indexOf(it),1);render();}})),
+    el('div',{className:'lead'},el('div',{},el('h3',{textContent:t('rm')}),el('div',{className:'tc rm'},...info(it.base))),el('i',{textContent:'→',ariaHidden:'true'}),
+      el('div',{},el('h3',{textContent:t(it.adds.length>1?'pick':'pick1')}),el('div',{className:'opt2'},...it.adds.map(a=>el('label',{className:'tc'},...info(a),el('input',{type:'radio',name:'p'+n,checked:it.pick===a.id,onchange(){it.pick=a.id;upd();}})))))),
+    el('div',{className:'exp'},el('label',{},t('name'),nameI),save),el('div',{className:'hint',style:'margin-top:10px',textContent:t('thumbn')}));
+  upd();return c;
+}
+function render(){$('#list').replaceChildren(...items.map(card));
+  $('#msgs').replaceChildren(...errs.map(e=>el('div',{className:'note err',style:'margin:0 0 12px',textContent:e.file+(L==='en'||L==='ko'?': ':'：')+(I18N[L][e.code]||e.code)})));}
+async function add(files){errs.length=0;
+  for(const f of files){try{const it=await load(await f.arrayBuffer(),f.name);it.newName=it.name;it.pick=it.adds.length===1?it.adds[0].id:'';items.push(it);}catch(e){errs.push({file:f.name,code:I18N.en[e.message]?e.message:'E_ZIP'});console.warn(e);}}
+  render();}
+async function run(it,btn){btn.disabled=true;btn.textContent=t('busy');errs.length=0;await new Promise(r=>setTimeout(r,30));
+  try{const d=await build(it,it.pick,it.newName.trim()),a=el('a',{href:URL.createObjectURL(new Blob([d])),download:it.file.replace(/\.vroidcustomitem$/i,'')+'_edited.vroidcustomitem'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);}
+  catch(e){errs.push({file:it.file,code:I18N.en[e.message]?e.message:'E_SELF'});console.warn(e);}
+  render();}
+const D=$('#drop'),F=$('#file');D.onclick=()=>F.click();D.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();F.click();}};
+F.onchange=()=>{add([...F.files]);F.value='';};
+addEventListener('dragover',e=>{e.preventDefault();D.classList.add('hot');});addEventListener('dragleave',e=>{if(!e.relatedTarget)D.classList.remove('hot');});
+addEventListener('drop',e=>{e.preventDefault();D.classList.remove('hot');add([...e.dataTransfer.files]);});
+lang();
+</script>
+</body>
+</html>

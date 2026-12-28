@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free VRoid Tools | Surcen</title>
+<meta name="description" content="VRoid Studio 向けの無料ツール。ブラウザですぐ使えます。 Free tools for VRoid Studio, ready to use in your browser.">
+<meta property="og:title" content="Free VRoid Tools | Surcen">
+<meta property="og:description" content="VRoid Studio 向けの無料ツール。ブラウザですぐ使えます。 / Free tools for VRoid Studio, right in your browser.">
+<meta property="og:image" content="https://surcenvtuber.github.io/tools/img/og.jpg">
+<meta property="og:url" content="https://surcenvtuber.github.io/tools/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/surcen5.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2A2363;--ja:#45349F;--soft:#5D5585;--line:#D5CCF7;--ac:#5A3FD0;--ac2:#4B34C2}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.7 Figtree,"Noto Sans JP",system-ui,sans-serif;background:#EAECFE linear-gradient(170deg,#DCE4FD,#EEEBFF 520px) no-repeat}
+.w{width:min(1120px,calc(100% - 36px));margin:0 auto}
+nav{display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-weight:700;font-size:15px}
+nav a{color:var(--ink);text-decoration:none}nav a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid #8E77F3;outline-offset:3px;border-radius:8px}
+h1{font-size:clamp(42px,8vw,84px);font-weight:900;letter-spacing:-.035em;line-height:1;margin:38px 0 14px;background:linear-gradient(90deg,#2A2363,#5A3FD0 48%,#4A5BF2);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em;width:fit-content}
+.intro{margin:0 0 44px;font-size:18px;max-width:46em}.intro b{display:block;color:var(--ja);font-weight:700}
+.on{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:2px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 30px -14px rgba(90,63,208,.35)}
+.card>a.pic{display:block;border-bottom:2px solid var(--line)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.bd{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+h3{font-size:22px;font-weight:800;letter-spacing:-.015em;line-height:1.25;margin:0 0 10px}
+.bd p{margin:0 0 8px;font-size:15px;line-height:1.65}.bd p[lang=en]{color:var(--soft);font-size:14.5px;line-height:1.5}
+.ft{font-size:13px;color:var(--soft);margin:4px 0 18px}
+.act{margin-top:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.go{background:linear-gradient(180deg,#7055E8,#4B34C2);color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:10px 22px;font-size:15px}
+.go:hover{background:var(--ac2)}
+.bo{color:var(--ac);font-weight:700;font-size:14.5px}
+.pv{margin:26px 0 0;font-size:14.5px;color:var(--soft)}
+h2{font-size:30px;font-weight:900;letter-spacing:-.02em;margin:70px 0 4px;line-height:1.25}h2+p{margin:0 0 22px;color:var(--ja);font-weight:500}
+.dl{display:grid;gap:18px}
+.gr{background:#fff;border:2px solid var(--line);border-radius:22px;display:grid;grid-template-columns:150px 1fr;padding:8px 24px}
+.gr h4{margin:17px 0;font-size:17px;font-weight:800;color:var(--ja)}
+.gr ul{list-style:none;margin:0;padding:0}.gr li+li{border-top:1px solid #E8E2FB}
+.gr li a{display:grid;grid-template-columns:minmax(200px,290px) 1fr;gap:4px 22px;padding:14px 0;color:inherit;text-decoration:none;align-items:baseline}
+.gr li b{font-weight:700;color:var(--ac)}.gr li a:hover b{text-decoration:underline}
+.gr li span{font-size:14.5px;line-height:1.55}.gr li i{display:block;font-style:normal;color:var(--soft);font-size:13.5px}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}footer p{margin:0 0 6px}footer a{color:var(--ac)}
+@media(max-width:900px){.on{grid-template-columns:1fr;max-width:560px}}
+@media(max-width:700px){.gr{grid-template-columns:1fr;padding:6px 18px}.gr h4{margin:12px 0 0}.gr li a{grid-template-columns:1fr}h1{margin-top:22px}.intro{font-size:16.5px;margin-bottom:32px}h2{margin-top:52px}}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><a href="../">Surcen</a><a href="https://surcen.booth.pm/item_lists/nlkToJy1">BOOTH</a></nav>
+<main>
+<h1>VRoid Tools</h1>
+<p class="intro"><b>VRoid Studio のための無料ツール。インストール不要、ブラウザですぐ使えます。</b><span lang="en">Free tools for VRoid Studio. Nothing to install, just open and use.</span></p>
+<div class="on" id="on"></div>
+<p class="pv">ファイルはお使いのブラウザの中だけで処理され、アップロードされません。パソコンの Chrome・Edge がおすすめです。<br><span lang="en">Your files stay in your browser and are never uploaded. Chrome or Edge on a computer works best.</span></p>
+<h2>Downloads</h2><p>BOOTH からダウンロードして使うツール</p>
+<div class="dl" id="dl"></div>
+</main>
+<footer><p>非公式ツールです。pixiv とは関係ありません。元のファイルを残してお使いください。</p><p lang="en">Unofficial tools, not affiliated with pixiv. Keep a copy of your original files.</p><p><a href="https://x.com/SurcenVtuber">X @SurcenVtuber</a></p></footer>
+</div>
+<script src="tools.js"></script>
+<script>
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),B=n=>'https://surcen.booth.pm/items/'+n;
+document.getElementById('on').innerHTML=TOOLS.online.map(t=>`<article class="card"><a class="pic" href="${e(t.url)}" tabindex="-1" aria-hidden="true"><img src="${e(t.img)}" alt="" width="1120" height="630"></a><div class="bd"><h3>${e(t.name)}</h3><p>${e(t.ja)}</p><p lang="en">${e(t.en)}</p><div class="ft">${e(t.file)}</div><div class="act"><a class="go" href="${e(t.url)}" aria-label="${e(t.name)}: 使ってみる / Open">使ってみる / Open</a><a class="bo" href="${B(t.booth)}" aria-label="${e(t.name)} BOOTH">BOOTH</a></div></div></article>`).join('');
+document.getElementById('dl').innerHTML=TOOLS.download.map(g=>`<section class="gr"><h4>${e(g.group)}</h4><ul>${g.items.map(t=>`<li><a href="${B(t.booth)}"><b>${e(t.name)}</b><span>${e(t.ja)}<i lang="en">${e(t.en)}</i></span></a></li>`).join('')}</ul></section>`).join('');
+</script>
+</body>
+</html>
